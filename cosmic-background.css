@@ -42,7 +42,9 @@ html {
 body {
   background: transparent !important;
   color: var(--text-slate);
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would make the body a scroll container and
+     stop the sticky header from sticking */
+  overflow-x: clip !important;
 }
 
 html {
@@ -77,6 +79,22 @@ h1 {
   color: #ffffff;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
   letter-spacing: 0.5px;
+}
+
+/* Article titles: solid white (a gradient fill lets the shadow muddy it) */
+.article-title {
+  background: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Pages draw on the real star field and the Earth: no painted hero skies */
+.article-hero {
+  background: transparent !important;
+}
+
+.stars-overlay {
+  display: none !important;
 }
 
 /* The club motto: one of the few places yellow is used */
@@ -168,6 +186,165 @@ h3, h4, .mem_name, .event-top h3 {
 .site-header .brand-title,
 .site-header .brand-subtitle {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Once the page scrolls, the sticky header turns to dark glass so the
+   navigation stays readable over the content passing beneath it. */
+html body .site-header {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html body .site-header.is-scrolled {
+  background: rgba(3, 3, 8, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow: 0 1px 0 rgba(var(--lavender-rgb, 207, 198, 247), 0.14) !important;
+}
+
+/* --------------------------------------------------------------------------
+   SITE HEADER - one look on every page (each page's inline styles differ;
+   these rules win over them)
+   -------------------------------------------------------------------------- */
+html body .site-header .nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+html body .site-header .brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+html body .site-header .brand-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+html body .site-header .brand-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+html body .site-header .brand-title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+html body .site-header .brand-subtitle {
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d4cff0;
+}
+
+@media (min-width: 993px) {
+  html body .site-header .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+html body .site-header .nav-menu a {
+  position: relative;
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ebe8f8;
+  text-decoration: none;
+  background: none;
+  border-radius: 0;
+  padding: 6px 0;
+  transition: color 0.25s ease;
+}
+
+html body .site-header .nav-menu a:hover,
+html body .site-header .nav-menu a.active {
+  color: #ffffff;
+  background: none;
+}
+
+html body .site-header .nav-menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: auto;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lavender, #cfc6f7);
+  box-shadow: 0 0 8px rgba(207, 198, 247, 0.7);
+  transition: width 0.25s ease;
+}
+
+html body .site-header .nav-menu a:hover::after,
+html body .site-header .nav-menu a.active::after {
+  width: 100%;
+}
+
+html body .site-header .mobile-menu-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+@media (min-width: 993px) {
+  html body .site-header .mobile-menu-btn { display: none; }
+}
+
+@media (max-width: 992px) {
+  html body .site-header .mobile-menu-btn { display: block; }
+
+  html body .site-header .nav-menu {
+    position: fixed;
+    top: 68px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 68px);
+    margin: 0;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+    background: rgba(3, 3, 8, 0.97);
+    transition: left 0.35s ease;
+  }
+
+  html body .site-header .nav-menu.show { left: 0; }
+
+  html body .site-header .nav-menu a { font-size: 1.1rem; }
+}
+
+@media (max-width: 600px) {
+  html body .site-header .nav-container { padding: 10px 16px; }
+  html body .site-header .brand-logo-img { width: 34px; height: 34px; }
+  html body .site-header .brand-title { font-size: 1.05rem; }
+  html body .site-header .brand-subtitle { font-size: 0.62rem; letter-spacing: 0.08em; }
 }
 
 .earth-backdrop {
@@ -615,7 +792,7 @@ html.has-flight-scrollbar .footer-bottom {
 }
 
 .subpage-badge {
-  font-family: 'Michroma', 'Exo 2', sans-serif;
+  font-family: 'Orbitron', 'Saira', sans-serif;
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.8px;
@@ -625,7 +802,7 @@ html.has-flight-scrollbar .footer-bottom {
 }
 
 .subpage-info h3 {
-  font-family: 'Exo 2', sans-serif;
+  font-family: 'Saira', sans-serif;
   font-size: 1.15rem;
   color: #ffffff;
   margin-bottom: 8px;
@@ -640,7 +817,7 @@ html.has-flight-scrollbar .footer-bottom {
 }
 
 .subpage-link-label {
-  font-family: 'Exo 2', sans-serif;
+  font-family: 'Saira', sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   color: #ffffff;

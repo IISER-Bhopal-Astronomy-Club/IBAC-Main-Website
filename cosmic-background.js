@@ -76,7 +76,14 @@
     ctx = canvas.getContext('2d');
 
     setupEarthBackdrop();
-    setupSkyrootRocketScrollbar();
+    if (FLIGHT_ON) setupSkyrootRocketScrollbar();
+    updateHeaderGlass();
+  }
+
+  /** The sticky header turns to dark glass once the page has scrolled. */
+  function updateHeaderGlass() {
+    const header = document.querySelector('.site-header');
+    if (header) header.classList.toggle('is-scrolled', (window.scrollY || 0) > 24);
   }
 
   /**
@@ -184,6 +191,10 @@
     const src = document.currentScript && document.currentScript.src;
     return src ? new URL('images/', src).href : 'images/';
   })();
+  // <script src="cosmic-background.js" data-flight="off"> keeps the sky, the
+  // Earth and the Moon but leaves out the rocket scrollbar (article pages
+  // have their own reading-progress rail)
+  const FLIGHT_ON = !(document.currentScript && document.currentScript.dataset.flight === 'off');
   const FLIGHT_IMG = SITE_IMG + 'flight/';
 
   function maxScroll() {
@@ -534,6 +545,7 @@
     scrollY = window.scrollY || window.pageYOffset || 0;
     requestSky();
     updateEarth();
+    updateHeaderGlass();
     requestFlightFrame(); // rAF-batched inside
   }
 
