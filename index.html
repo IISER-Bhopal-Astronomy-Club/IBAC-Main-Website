@@ -11,9 +11,9 @@
   <link rel="icon" type="image/png" href="images/ibac.png">
   <link rel="shortcut icon" href="images/ibac.png">
   <link rel="apple-touch-icon" href="images/ibac.png">
-  <meta name="theme-color" content="#040b19">
-  <meta name="msapplication-navbutton-color" content="#040b19">
-  <meta name="apple-mobile-web-app-status-bar-style" content="#040b19">
+  <meta name="theme-color" content="#000000">
+  <meta name="msapplication-navbutton-color" content="#000000">
+  <meta name="apple-mobile-web-app-status-bar-style" content="#000000">
 
   <!-- Stylesheets & Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,8 +21,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Lato:wght@300;400;700;900&family=Poppins:wght@300;400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Rock+Salt&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Rock+Salt&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="typography.css">
 
   <style>
     :root {
@@ -36,15 +37,15 @@
       --hr-m: #f87171;
 
       --primary-blue: #ffffff;
-      --accent-cyan: #fbbf24;
+      --accent-cyan: #cfc6f7;
       --royal-blue: #ffffff;
-      --gold-warm: #fbbf24;
+      --gold-warm: #cfc6f7;
       --deep-navy: #000000;
       --midnight-blue: #020307;
       --card-bg: rgba(8, 10, 16, 0.82);
       --card-border: rgba(255, 255, 255, 0.08);
-      --text-dark: #f1f5f9;
-      --text-muted: #94a3b8;
+      --text-dark: #f3f1fa;
+      --text-muted: #a7a3c4;
       --footer-bg: #000000;
       --radius-card: 16px;
       --radius-img: 14px;
@@ -64,9 +65,9 @@
     }
 
     body {
-      font-family: 'Lato', 'Inter', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       background: #000000;
-      color: #f1f5f9;
+      color: #f3f1fa;
       line-height: 1.6;
     }
 
@@ -122,7 +123,7 @@
     }
 
     .brand-title {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.4rem;
       font-weight: 800;
       letter-spacing: 1px;
@@ -134,9 +135,9 @@
     }
 
     .brand-subtitle {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: #a7a3c4;
       letter-spacing: 0.5px;
     }
 
@@ -149,8 +150,8 @@
 
     .nav-menu a {
       text-decoration: none;
-      color: #cbd5e1;
-      font-family: 'Poppins', sans-serif;
+      color: #d9d6ea;
+      font-family: 'Exo 2', sans-serif;
       font-size: 0.95rem;
       font-weight: 500;
       padding: 6px 12px;
@@ -221,7 +222,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 30px;
       color: var(--gold-warm);
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Michroma', 'Exo 2', sans-serif;
       font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 0.8px;
@@ -230,7 +231,7 @@
     }
 
     .hero-title {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 3.8rem;
       font-weight: 800;
       color: #ffffff;
@@ -261,7 +262,7 @@
     }
 
     .mem_domain {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--accent-cyan);
@@ -272,9 +273,9 @@
     }
 
     .hero-description {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.25rem;
-      color: #d1e2fc;
+      color: #e2def6;
       max-width: 820px;
       margin: 0 auto 35px;
       font-weight: 300;
@@ -292,7 +293,7 @@
     .btn-cta {
       padding: 12px 28px;
       border-radius: 8px;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1rem;
       font-weight: 600;
       text-decoration: none;
@@ -309,7 +310,7 @@
     }
 
     .btn-cta-primary:hover {
-      background: #f1f5f9;
+      background: #f3f1fa;
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
       color: #000000;
@@ -345,7 +346,7 @@
     }
 
     .hero-stat-number {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Michroma', 'Exo 2', sans-serif;
       font-size: 2.1rem;
       font-weight: 700;
       color: #ffffff;
@@ -353,7 +354,7 @@
 
     .hero-stat-label {
       font-size: 0.85rem;
-      color: #94a3b8;
+      color: #a7a3c4;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -366,7 +367,7 @@
 
     .section-light {
       background: transparent;
-      color: #e2ecf9;
+      color: #ebe8f8;
     }
 
     .section-dark {
@@ -391,7 +392,7 @@
 
     .section-tag {
       display: inline-block;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Michroma', 'Exo 2', sans-serif;
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 1.2px;
@@ -407,7 +408,7 @@
     }
 
     .section-title {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 2.6rem;
       font-weight: 800;
       margin-bottom: 12px;
@@ -430,9 +431,9 @@
     }
 
     .section-subtitle {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.15rem;
-      color: #94a3b8;
+      color: #a7a3c4;
       max-width: 750px;
       margin: 18px auto 0;
     }
@@ -475,7 +476,7 @@
     }
 
     .about-card h3 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.35rem;
       font-weight: 700;
       color: #ffffff;
@@ -484,7 +485,7 @@
 
     .about-card p {
       font-size: 0.98rem;
-      color: #cbd5e1;
+      color: #d9d6ea;
       line-height: 1.65;
     }
 
@@ -507,7 +508,7 @@
     }
 
     .about-banner-text h3 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.8rem;
       font-weight: 700;
       color: #ffffff;
@@ -515,7 +516,7 @@
     }
 
     .about-banner-text p {
-      color: #d1e2fc;
+      color: #e2def6;
       font-size: 1.05rem;
       line-height: 1.6;
     }
@@ -551,48 +552,13 @@
       position: relative;
     }
 
-    .team-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 45px;
-    }
-
-    .team-filter-btn {
-      padding: 9px 18px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 30px;
-      color: #d8e5f8;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .team-filter-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .team-filter-btn.active {
-      background: #ffffff;
-      color: #000000;
-      border-color: #ffffff;
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15);
-    }
-
     .team-subgroup {
       margin-bottom: 50px;
       transition: var(--transition);
     }
 
     .team-group-title {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.8rem;
       font-weight: 700;
       color: #ffffff;
@@ -611,7 +577,7 @@
     }
 
     .page-wrapper {
-      font-family: 'Lato', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       display: flex;
       flex-wrap: wrap;
       align-content: flex-start;
@@ -639,13 +605,101 @@
       backdrop-filter: blur(10px);
       position: relative;
       overflow: hidden;
-      color: #e2ecf9;
+      color: #ebe8f8;
     }
 
     .profile-box:hover {
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
       transform: translateY(-8px);
       border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* One-row member strips: scroll with the arrows, a swipe, a trackpad or by dragging */
+    .team-row {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 52px;
+    }
+
+    .team-row-track {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 12px 0 18px;
+      cursor: grab;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+    }
+
+    .team-row-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .team-row-track.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+      user-select: none;
+    }
+
+    .team-row-track > .profile-box {
+      flex: 0 0 290px;
+      scroll-snap-align: start;
+    }
+
+    .team-row-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 9, 16, 0.85);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 2;
+      transition: var(--transition);
+    }
+
+    .team-row-arrow:hover:not(:disabled) {
+      background: #fff;
+      color: #000;
+    }
+
+    .team-row-arrow:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .team-row-prev {
+      left: 0;
+    }
+
+    .team-row-next {
+      right: 0;
+    }
+
+    @media (max-width: 600px) {
+      .team-row {
+        padding: 0;
+      }
+
+      .team-row-arrow {
+        display: none;
+      }
+
+      .team-row-track > .profile-box {
+        flex-basis: 82%;
+        width: auto;
+        scroll-snap-align: center;
+      }
     }
 
     .profile-img-wrap {
@@ -677,7 +731,7 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -687,7 +741,7 @@
     }
 
     .mem_name {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-weight: 700;
       color: #ffffff;
       font-size: 1.25rem;
@@ -696,7 +750,7 @@
     }
 
     .mem_batch {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-weight: 600;
       font-size: 0.85rem;
       color: var(--gold-warm);
@@ -706,19 +760,19 @@
     }
 
     .mem_detail {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-weight: 600;
       font-size: 0.88rem;
-      color: #94a3b8;
+      color: #a7a3c4;
       margin-bottom: 8px;
       line-height: 1.45;
     }
 
     .mem_about {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-weight: 400;
       font-size: 0.86rem;
-      color: #cbd5e1;
+      color: #d9d6ea;
       line-height: 1.5;
       margin-bottom: 12px;
       text-align: center;
@@ -740,7 +794,7 @@
       height: 36px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
+      color: #e9e6f4;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -769,7 +823,7 @@
     }
 
     .archive-wrap h3 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.6rem;
       color: #ffffff;
       margin-bottom: 25px;
@@ -784,7 +838,7 @@
 
     .archive-btn {
       text-decoration: none;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 0.95rem;
       font-weight: 600;
       color: #ffffff;
@@ -836,7 +890,7 @@
     }
 
     .footer-heading {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.3rem;
       font-weight: 700;
       color: #ffffff;
@@ -856,7 +910,7 @@
     }
 
     .footer-about-text {
-      color: #9cb1d6;
+      color: #b0acd0;
       font-size: 0.95rem;
       line-height: 1.7;
       margin-bottom: 20px;
@@ -886,7 +940,7 @@
     }
 
     .footer-address {
-      color: #9cb1d6;
+      color: #b0acd0;
       font-size: 0.92rem;
       line-height: 1.6;
       margin-bottom: 15px;
@@ -916,7 +970,7 @@
 
     .footer-social-btn:hover {
       background: var(--accent-cyan);
-      color: #040b19;
+      color: #07060c;
       transform: translateY(-3px);
     }
 
@@ -930,14 +984,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 15px;
-      color: #7e94b8;
+      color: #9d99bb;
       font-size: 0.88rem;
     }
 
     .scroll-top-btn {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #e2e8f0;
+      color: #e9e6f4;
       padding: 8px 16px;
       border-radius: 20px;
       text-decoration: none;
@@ -971,7 +1025,7 @@
         left: -100%;
         width: 100%;
         height: calc(100vh - 70px);
-        background: rgba(4, 11, 25, 0.98);
+        background: rgba(7, 6, 12, 0.98);
         flex-direction: column;
         padding: 40px 20px;
         gap: 20px;
@@ -1073,7 +1127,7 @@
     .home-slide-tag {
       display: inline-block;
       align-self: flex-start;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Michroma', 'Exo 2', sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -1086,7 +1140,7 @@
     }
 
     .home-slide-title {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.6rem;
       font-weight: 700;
       color: #ffffff;
@@ -1094,7 +1148,7 @@
 
     .home-slide-desc {
       font-size: 0.94rem;
-      color: #cbd5e1;
+      color: #d9d6ea;
       max-width: 780px;
       line-height: 1.5;
     }
@@ -1201,12 +1255,12 @@
     .res-spotlight-pill div strong {
       display: block;
       font-size: 1rem;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
     }
 
     .res-spotlight-pill div span {
       font-size: 0.8rem;
-      color: #94a3b8;
+      color: #a7a3c4;
     }
 
     /* ==================== HOMEPAGE EVENTS SECTION ==================== */
@@ -1234,10 +1288,10 @@
     .event-filter-btn {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #94a3b8;
+      color: #a7a3c4;
       padding: 9px 18px;
       border-radius: 30px;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Michroma', 'Exo 2', sans-serif;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
@@ -1271,17 +1325,17 @@
       font-size: 0.75rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
+      color: #e9e6f4;
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .filter-badge-pulse {
       width: 8px;
       height: 8px;
-      background: #fbbf24;
+      background: #cfc6f7;
       border-radius: 50%;
       display: inline-block;
-      box-shadow: 0 0 8px #fbbf24;
+      box-shadow: 0 0 8px #cfc6f7;
       animation: pulseDot 1.8s infinite;
     }
 
@@ -1314,10 +1368,10 @@
     .view-switch-btn {
       background: transparent;
       border: none;
-      color: #94a3b8;
+      color: #a7a3c4;
       padding: 7px 16px;
       border-radius: 24px;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Michroma', 'Exo 2', sans-serif;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
@@ -1383,13 +1437,13 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: #090c14;
+      background: #0a0910;
       border: 2px solid rgba(255, 255, 255, 0.25);
       box-shadow: 0 0 16px rgba(0, 0, 0, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #f8fafc;
+      color: #faf9fd;
       font-size: 1.15rem;
       z-index: 3;
       transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -1403,45 +1457,45 @@
     }
 
     .marker-flagship {
-      border-color: #fbbf24;
-      color: #fbbf24;
-      box-shadow: 0 0 22px rgba(251, 191, 36, 0.45);
-      background: radial-gradient(circle, #1a1608 0%, #090c14 100%);
+      border-color: #fcd34d;
+      color: #fcd34d;
+      box-shadow: 0 0 22px rgba(252, 211, 77, 0.45);
+      background: radial-gradient(circle, #1a1608 0%, #0a0910 100%);
       animation: flagshipBeacon 2.5s infinite;
     }
 
     @keyframes flagshipBeacon {
       0% {
-        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.5);
+        box-shadow: 0 0 0 0 rgba(252, 211, 77, 0.5);
       }
 
       70% {
-        box-shadow: 0 0 0 16px rgba(251, 191, 36, 0);
+        box-shadow: 0 0 0 16px rgba(252, 211, 77, 0);
       }
 
       100% {
-        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+        box-shadow: 0 0 0 0 rgba(252, 211, 77, 0);
       }
     }
 
     .marker-placeholder {
-      border-color: #f59e0b;
-      color: #f59e0b;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
+      border-color: #cfc6f7;
+      color: #cfc6f7;
+      box-shadow: 0 0 16px rgba(207, 198, 247, 0.4);
       animation: placeholderPulse 2s infinite;
     }
 
     @keyframes placeholderPulse {
       0% {
-        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5);
+        box-shadow: 0 0 0 0 rgba(207, 198, 247, 0.5);
       }
 
       70% {
-        box-shadow: 0 0 0 14px rgba(245, 158, 11, 0);
+        box-shadow: 0 0 0 14px rgba(207, 198, 247, 0);
       }
 
       100% {
-        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+        box-shadow: 0 0 0 0 rgba(207, 198, 247, 0);
       }
     }
 
@@ -1517,10 +1571,10 @@
       gap: 6px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
+      color: #e9e6f4;
       padding: 4px 12px;
       border-radius: 20px;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Michroma', 'Exo 2', sans-serif;
       font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.4px;
@@ -1532,7 +1586,7 @@
       gap: 6px;
       padding: 4px 12px;
       border-radius: 20px;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Michroma', 'Exo 2', sans-serif;
       font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -1546,34 +1600,34 @@
     }
 
     .status-placeholder {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fbbf24;
-      border: 1px dashed rgba(245, 158, 11, 0.45);
+      background: rgba(207, 198, 247, 0.14);
+      color: #cfc6f7;
+      border: 1px dashed rgba(207, 198, 247, 0.45);
     }
 
     .status-flagship {
-      background: rgba(251, 191, 36, 0.14);
-      color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(252, 211, 77, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(252, 211, 77, 0.45);
     }
 
     .card-flagship-special {
       background: rgba(16, 14, 22, 0.85);
-      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      border: 1.5px solid rgba(252, 211, 77, 0.35);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
     }
 
     .card-flagship-special:hover {
-      border-color: #fbbf24;
+      border-color: #fcd34d;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.9);
     }
 
     .card-placeholder-special {
-      border: 1.5px dashed rgba(245, 158, 11, 0.4);
+      border: 1.5px dashed rgba(207, 198, 247, 0.4);
     }
 
     .timeline-card h3 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.32rem;
       color: #ffffff;
       margin-bottom: 8px;
@@ -1590,7 +1644,7 @@
     .highlight-pill {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #cbd5e1;
+      color: #d9d6ea;
       font-size: 0.76rem;
       padding: 3px 9px;
       border-radius: 6px;
@@ -1670,7 +1724,7 @@
       display: inline-block;
       padding: 4px 12px;
       border-radius: 20px;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Michroma', 'Exo 2', sans-serif;
       font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -1679,14 +1733,14 @@
     }
 
     .tag-flagship {
-      background: rgba(251, 191, 36, 0.12);
-      color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(252, 211, 77, 0.12);
+      color: #fcd34d;
+      border: 1px solid rgba(252, 211, 77, 0.35);
     }
 
     .tag-campus {
       background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
+      color: #e9e6f4;
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
@@ -1703,13 +1757,13 @@
     }
 
     .tag-observation {
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(207, 198, 247, 0.15);
       color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(207, 198, 247, 0.35);
     }
 
     .event-card h3 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.35rem;
       color: #ffffff;
       margin-bottom: 10px;
@@ -1717,7 +1771,7 @@
     }
 
     .event-desc {
-      color: #cbd5e1;
+      color: #d9d6ea;
       font-size: 0.94rem;
       line-height: 1.6;
     }
@@ -1729,7 +1783,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: #94a3b8;
+      color: #a7a3c4;
       font-size: 0.85rem;
     }
 
@@ -1759,7 +1813,7 @@
     }
 
     .event-sub-info h3 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.5rem;
       color: #ffffff;
       margin-bottom: 8px;
@@ -1773,7 +1827,7 @@
     }
 
     .event-sub-info p {
-      color: #cbd5e1;
+      color: #d9d6ea;
       font-size: 0.98rem;
       line-height: 1.6;
     }
@@ -1789,7 +1843,7 @@
     }
 
     .history-card-box h3 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.6rem;
       color: #ffffff;
       margin-bottom: 14px;
@@ -1803,7 +1857,7 @@
     }
 
     .history-card-box p {
-      color: #cbd5e1;
+      color: #d9d6ea;
       font-size: 1rem;
       line-height: 1.7;
       margin-bottom: 16px;
@@ -1821,7 +1875,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 6px 14px;
       border-radius: 20px;
-      color: #e2ecf9;
+      color: #ebe8f8;
       font-size: 0.85rem;
       display: inline-flex;
       align-items: center;
@@ -1831,6 +1885,21 @@
     .coord-badge i {
       color: var(--gold-warm);
       font-size: 0.8rem;
+    }
+
+    .history-people {
+      margin: 18px 0 6px;
+      max-width: 900px;
+    }
+
+    .history-alumni p {
+      margin-bottom: 22px;
+    }
+
+    .inline-link {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .equip-grid {
@@ -1854,7 +1923,7 @@
     }
 
     .equip-card h4 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Exo 2', sans-serif;
       font-size: 1.15rem;
       color: #ffffff;
       margin-bottom: 8px;
@@ -1868,7 +1937,7 @@
     }
 
     .equip-card p {
-      color: #9cb1d6;
+      color: #b0acd0;
       font-size: 0.9rem;
       line-height: 1.55;
       margin: 0;
@@ -1922,7 +1991,7 @@
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="ibarg.html" class="nav-link">IBARG</a></li>
         <li><a href="#gallery" class="nav-link">Gallery</a></li>
-        <li><a href="resources.html" class="nav-link">Resources</a></li>
+        <li><a href="#resources" class="nav-link">Resources</a></li>
         <li><a href="#events" class="nav-link">Events</a></li>
         <li><a href="#team" class="nav-link">Team</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -1939,9 +2008,6 @@
     <div class="stars-overlay"></div>
 
     <div class="contain_header">
-      <div class="hero-badge">
-        <i class="fa-solid fa-satellite"></i> Official Astronomy Club &bull; IISER Bhopal
-      </div>
 
       <h1 class="hero-title">
         <span>IISER Bhopal Astronomy Club</span>
@@ -1956,16 +2022,16 @@
 
       <div class="hero-buttons">
         <a href="#about" class="btn-cta btn-cta-primary">
-          <i class="fa-solid fa-compass"></i> Discover IBAC
+          Discover IBAC
         </a>
         <a href="#gallery" class="btn-cta btn-cta-secondary">
-          <i class="fa-solid fa-images"></i> Astrophotography
+          Astrophotography
         </a>
         <a href="#resources" class="btn-cta btn-cta-secondary">
-          <i class="fa-solid fa-book-journal-whills"></i> Explore Resources
+          Explore Resources
         </a>
         <a href="#team" class="btn-cta btn-cta-secondary">
-          <i class="fa-solid fa-users"></i> Meet The Team
+          Meet The Team
         </a>
       </div>
 
@@ -1998,7 +2064,6 @@
   <section class="content-section section-light" id="about">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Who We Are</span>
         <h2 class="section-title">About IBAC</h2>
         <p class="section-subtitle">
           The premier platform for amateur sky observers and aspiring astrophysicists at IISER Bhopal, bridging raw
@@ -2009,7 +2074,7 @@
       <div class="about-grid">
         <div class="about-card">
           <div class="about-card-icon">
-            <i class="fa-solid fa-telescope"></i>
+            <i class="fa-solid fa-binoculars"></i>
           </div>
           <h3>Stargazing & Telescope Nights</h3>
           <p>
@@ -2058,7 +2123,7 @@
 
       <!-- A Brief History of IBAC -->
       <div class="history-card-box">
-        <h3><i class="fa-solid fa-hourglass-half"></i> A Brief History of IBAC</h3>
+        <h3>A Brief History of IBAC</h3>
         <p>
           Founded in 2015 by the then-secretary of the IISERB Science Council, <strong>Navin Sridhar</strong> (BS-MS
           2013, alumnus). When Navin joined IISER Bhopal in August 2013, there was no student activity club for those
@@ -2073,37 +2138,55 @@
           edition of our flagship astronomy festival, <em>"Hunting the Heavens"</em>.
         </p>
         <div
-          style="font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--gold-warm); margin-top: 15px;">
-          <i class="fa-solid fa-users-gear"></i> Coordinator Lineage Since Inception:
+          style="font-family: 'Michroma', 'Exo 2', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--gold-warm); margin-top: 15px;">
+          Coordinator Lineage Since Inception:
         </div>
         <div class="coordinators-lineage">
-          <span class="coord-badge"><i class="fa-solid fa-star"></i> Navin Sridhar (BS-MS '13, Founder)</span>
-          <span class="coord-badge"><i class="fa-solid fa-chevron-right"></i> Parth Nayak (BS-MS '15)</span>
-          <span class="coord-badge"><i class="fa-solid fa-chevron-right"></i> Anand Golait (BS-MS '15)</span>
-          <span class="coord-badge"><i class="fa-solid fa-chevron-right"></i> Vineet Maurya (BS-MS '16, Dome &
+          <span class="coord-badge">Navin Sridhar (BS-MS '13, Founder)</span>
+          <span class="coord-badge">Parth Nayak (BS-MS '15)</span>
+          <span class="coord-badge">Anand Golait (BS-MS '15)</span>
+          <span class="coord-badge">Vineet Maurya (BS-MS '16, Dome &
             Observatory)</span>
-          <span class="coord-badge"><i class="fa-solid fa-chevron-right"></i> Kavin Kumar (BS-MS '18)</span>
-          <span class="coord-badge"><i class="fa-solid fa-chevron-right"></i> Arihant Tiwari (BS-MS '19)</span>
-          <span class="coord-badge"><i class="fa-solid fa-chevron-right"></i> Gourav Kumawat (BS-MS '19)</span>
+          <span class="coord-badge">Kavin Kumar (BS-MS '18)</span>
+          <span class="coord-badge">Arihant Tiwari (BS-MS '19)</span>
+          <span class="coord-badge">Gourav Kumawat (BS-MS '19)</span>
         </div>
 
         <div
-          style="font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--gold-warm); margin-top: 25px;">
-          <i class="fa-solid fa-microscope"></i> Observational Equipment & Instruments:
+          style="font-family: 'Michroma', 'Exo 2', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--gold-warm); margin-top: 25px;">
+          Founder &amp; Alumni:
         </div>
+        <div class="history-people" id="founder-alumni">
+          <div class="history-alumni">
+            <p>
+              IBAC was founded by Navin Sridhar, and many members since have gone on to research careers. Our alumni are now doctoral students
+              and researchers at LMU Munich, the University of Western Australia (ICRAR), the University of Maryland,
+              Scuola Normale Superiore di Pisa, the University of Alberta, Adam Mickiewicz University in Poznań, and
+              IIA and ICTS-TIFR in Bengaluru.
+            </p>
+            <a href="alumni.html" class="btn-cta btn-cta-primary">Meet our founder &amp; alumni <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Telescopes & instruments -->
+      <div class="history-card-box equipment-box" id="equipment">
+        <h3>Telescopes &amp; Instruments</h3>
+        <p>The club's observing kit, used for campus star parties, outreach camps and the dome observatory.</p>
         <div class="equip-grid">
           <div class="equip-card">
-            <h4><i class="fa-solid fa-star"></i> 8" & 10" Dobsonian Telescopes</h4>
+            <h4>8" & 10" Dobsonian Telescopes</h4>
             <p>High-aperture parabolic Newtonian reflectors on smooth altazimuth mounts for deep-sky observation and
               campus star parties.</p>
           </div>
           <div class="equip-card">
-            <h4><i class="fa-solid fa-compass"></i> 6" Dobsonian "Dobby"</h4>
+            <h4>6" Dobsonian "Dobby"</h4>
             <p>Newtonian reflector on a smooth Dobsonian mount for portable campus stargazing camps and quick
               lunar/planetary viewing.</p>
           </div>
           <div class="equip-card">
-            <h4><i class="fa-solid fa-binoculars"></i> Skygazers' Binoculars</h4>
+            <h4>Skygazers' Binoculars</h4>
             <p>Two Olympus 10x50 and one Nikon Aculon binoculars for wide-field Milky Way observation and lunar
               eclipses.</p>
           </div>
@@ -2112,225 +2195,10 @@
     </div>
   </section>
 
-  <!-- Gallery Subsection (Slideshow Carousel of Stock Images) -->
-  <section class="content-section section-cosmic" id="gallery">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Astro Photography & Observatory Showcase</span>
-        <h2 class="section-title">Cosmic Gallery</h2>
-        <p class="section-subtitle">
-          Capturing celestial wonders through our portable Dobsonians, solar scopes, and tracking astrograph rigs
-          across IISER Bhopal.
-        </p>
-      </div>
-
-      <div class="home-gallery-container">
-        <!-- Stock image replacement note -->
-        <div style="text-align: center; margin-bottom: 22px;">
-          <span
-            style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: #cbd5e1; padding: 6px 18px; border-radius: 20px; font-size: 0.82rem;">
-            <i class="fa-solid fa-circle-info" style="color: var(--gold-warm);"></i> Curated demonstration captures
-            ready to be replaced with direct raw IBAC observatory imagery.
-          </span>
-        </div>
-
-        <div class="home-carousel-wrapper" id="homeCarousel">
-          <div class="home-carousel-slides" id="homeCarouselSlides">
-            <!-- Slide 1 -->
-            <div class="home-carousel-slide active" data-index="0">
-              <img
-                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22nb1%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231c0736%22/%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23080214%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23020008%22/%3E%3C/radialGradient%3E%20%3CradialGradient%20id%3D%22glow1%22%20cx%3D%2242%25%22%20cy%3D%2245%25%22%20r%3D%2235%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22rgba%28255%2C%2045%2C%20120%2C%200.45%29%22/%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22rgba%28140%2C%2020%2C%20255%2C%200.15%29%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22transparent%22/%3E%3C/radialGradient%3E%20%3CradialGradient%20id%3D%22glow2%22%20cx%3D%2262%25%22%20cy%3D%2252%25%22%20r%3D%2232%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22rgba%280%2C%20210%2C%20255%2C%200.4%29%22/%3E%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22rgba%280%2C%2060%2C%20200%2C%200.1%29%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22transparent%22/%3E%3C/radialGradient%3E%20%3ClinearGradient%20id%3D%22dust%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%2230%25%22%20stop-color%3D%22transparent%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22rgba%28255%2C%20180%2C%2050%2C%200.18%29%22/%3E%3Cstop%20offset%3D%2270%25%22%20stop-color%3D%22transparent%22/%3E%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23nb1%29%22/%3E%20%3Ccircle%20cx%3D%22500%22%20cy%3D%22320%22%20r%3D%22340%22%20fill%3D%22url%28%23glow1%29%22/%3E%20%3Ccircle%20cx%3D%22720%22%20cy%3D%22380%22%20r%3D%22280%22%20fill%3D%22url%28%23glow2%29%22/%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23dust%29%22/%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2290%22%20r%3D%221.5%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22180%22%20r%3D%222%22%20opacity%3D%220.9%22/%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22110%22%20r%3D%221.2%22%20opacity%3D%220.75%22/%3E%20%3Ccircle%20cx%3D%22820%22%20cy%3D%2280%22%20r%3D%222.5%22%20opacity%3D%220.95%22/%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22210%22%20r%3D%221%22%20opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%221100%22%20cy%3D%22130%22%20r%3D%221.8%22%20opacity%3D%220.8%22/%3E%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22460%22%20r%3D%221.2%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22560%22%20r%3D%222%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22310%22%20r%3D%223.2%22%20opacity%3D%221%22/%3E%20%3Ccircle%20cx%3D%22550%22%20cy%3D%22270%22%20r%3D%222.2%22%20opacity%3D%220.9%22/%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22340%22%20r%3D%223%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22860%22%20cy%3D%22520%22%20r%3D%221.5%22%20opacity%3D%220.75%22/%3E%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22480%22%20r%3D%222%22%20opacity%3D%220.85%22/%3E%20%3C/g%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3EIBAC%20DEEP%20SPACE%20CAPTURE%20ARCHIVE%20%26bull%3B%20HIGH%20RESOLUTION%20ASTROPHOTOGRAPHY%3C/text%3E%20%3C/svg%3E"
-                alt="Deep Sky Nebula Astrophotography">
-              <div class="home-carousel-overlay">
-                <span class="home-slide-tag"><i class="fa-solid fa-star"></i> Deep Sky &bull; Tracking Astrograph</span>
-                <h3 class="home-slide-title">Cosmic Emission Nebula & Star Nurseries</h3>
-                <p class="home-slide-desc">
-                  Long-exposure deep space astrophotography revealing ionized gas filaments, dark interstellar dust, and
-                  newborn star clusters.
-                </p>
-              </div>
-            </div>
-
-            <!-- Slide 2 -->
-            <div class="home-carousel-slide" data-index="1">
-              <img
-                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22skyGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23020814%22/%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23051a36%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23082b4c%22/%3E%3C/linearGradient%3E%20%3CradialGradient%20id%3D%22aurora%22%20cx%3D%2250%25%22%20cy%3D%22100%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22rgba%280%2C%20229%2C%20255%2C%200.28%29%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22transparent%22/%3E%3C/radialGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23skyGrad%29%22/%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23aurora%29%22/%3E%20%3C%21--%20Milky%20Way%20band%20--%3E%20%3Cpath%20d%3D%22M%20150%200%20Q%20600%20350%201050%20700%22%20stroke%3D%22rgba%28255%2C%20230%2C%20200%2C%200.08%29%22%20stroke-width%3D%22240%22%20fill%3D%22none%22/%3E%20%3C%21--%20Stars%20--%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%20%3Ccircle%20cx%3D%2280%22%20cy%3D%22120%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%2260%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22140%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22560%22%20cy%3D%2280%22%20r%3D%222.2%22/%3E%3Ccircle%20cx%3D%22710%22%20cy%3D%22110%22%20r%3D%221.8%22/%3E%20%3Ccircle%20cx%3D%22880%22%20cy%3D%2250%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%221020%22%20cy%3D%22130%22%20r%3D%221.4%22/%3E%3Ccircle%20cx%3D%221140%22%20cy%3D%2270%22%20r%3D%222.4%22/%3E%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22240%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22300%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22220%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22280%22%20r%3D%221.6%22/%3E%20%3C/g%3E%20%3C%21--%20Observatory%20Dome%20Silhouette%20atop%20AB1/CDH%20--%3E%20%3Cpath%20d%3D%22M%200%20700%20L%200%20540%20L%20460%20540%20L%20460%20480%20A%20140%20140%200%200%201%20740%20480%20L%20740%20540%20L%201200%20540%20L%201200%20700%20Z%22%20fill%3D%22%2301060e%22/%3E%20%3C%21--%20Dome%20slit%20open%20--%3E%20%3Cpath%20d%3D%22M%20590%20342%20L%20610%20342%20L%20610%20480%20L%20590%20480%20Z%22%20fill%3D%22%2300e5ff%22%20opacity%3D%220.3%22/%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300e5ff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3EIISER%20BHOPAL%20CAMPUS%20OBSERVATORY%20FACILITY%20%26bull%3B%20DOME%3C/text%3E%20%3C/svg%3E"
-                alt="Campus Observatory Dome Under Night Sky">
-              <div class="home-carousel-overlay">
-                <span class="home-slide-tag"><i class="fa-solid fa-landmark"></i> Observatory Facility &bull; Above
-                  CDH</span>
-                <h3 class="home-slide-title">Campus Observatory Staging Under Milky Way</h3>
-                <p class="home-slide-desc">
-                  Observational staging and telescope deployments at IISER Bhopal under pristine night skies.
-                </p>
-              </div>
-            </div>
-
-            <!-- Slide 3 -->
-            <div class="home-carousel-slide" data-index="2">
-              <img
-                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22spaceDeep%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2280%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23080c14%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23010307%22/%3E%3C/radialGradient%3E%20%3CradialGradient%20id%3D%22lunarSurface%22%20cx%3D%2235%25%22%20cy%3D%2235%25%22%20r%3D%2265%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f0f3f8%22/%3E%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%239aa5b5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234a5360%22/%3E%3C/radialGradient%3E%20%3CradialGradient%20id%3D%22lunarShadow%22%20cx%3D%2280%25%22%20cy%3D%2275%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22rgba%285%2C%207%2C%2012%2C%200.95%29%22/%3E%3Cstop%20offset%3D%2270%25%22%20stop-color%3D%22rgba%2810%2C%2015%2C%2025%2C%200.4%29%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22transparent%22/%3E%3C/radialGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23spaceDeep%29%22/%3E%20%3Cg%20fill%3D%22%23ffffff%22%20opacity%3D%220.6%22%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%2280%22%20r%3D%221%22/%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22190%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%221080%22%20cy%3D%22300%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22550%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%221040%22%20cy%3D%22590%22%20r%3D%221.6%22/%3E%20%3C/g%3E%20%3C%21--%20Moon%20Body%20--%3E%20%3Ccircle%20cx%3D%22600%22%20cy%3D%22350%22%20r%3D%22220%22%20fill%3D%22url%28%23lunarSurface%29%22/%3E%20%3Ccircle%20cx%3D%22600%22%20cy%3D%22350%22%20r%3D%22220%22%20fill%3D%22url%28%23lunarShadow%29%22/%3E%20%3C%21--%20Craters%20--%3E%20%3Cellipse%20cx%3D%22520%22%20cy%3D%22300%22%20rx%3D%2235%22%20ry%3D%2230%22%20fill%3D%22%23758296%22%20opacity%3D%220.65%22/%3E%20%3Cellipse%20cx%3D%22580%22%20cy%3D%22400%22%20rx%3D%2245%22%20ry%3D%2238%22%20fill%3D%22%23606c80%22%20opacity%3D%220.7%22/%3E%20%3Cellipse%20cx%3D%22660%22%20cy%3D%22280%22%20rx%3D%2225%22%20ry%3D%2222%22%20fill%3D%22%23505b6e%22%20opacity%3D%220.65%22/%3E%20%3Cellipse%20cx%3D%22480%22%20cy%3D%22420%22%20rx%3D%2228%22%20ry%3D%2224%22%20fill%3D%22%236b778c%22%20opacity%3D%220.6%22/%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300e5ff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3ELUNAR%20TOPOGRAPHY%20%26bull%3B%206%26quot%3B%20DOBSONIAN%20%27DOBBY%27%3C/text%3E%20%3C/svg%3E"
-                alt="Lunar Craters High-Resolution">
-              <div class="home-carousel-overlay">
-                <span class="home-slide-tag"><i class="fa-solid fa-moon"></i> The Moon &bull; 6" Dobsonian
-                  'Dobby'</span>
-                <h3 class="home-slide-title">Lunar Topography & Impact Craters</h3>
-                <p class="home-slide-desc">
-                  Topographic details along the lunar terminator line, bringing Tycho, Copernicus, and rugged ridges
-                  into sharp focus.
-                </p>
-              </div>
-            </div>
-
-            <!-- Slide 4 -->
-            <div class="home-carousel-slide" data-index="3">
-              <img
-                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22deepVoid%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230a0a14%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23010105%22/%3E%3C/radialGradient%3E%20%3ClinearGradient%20id%3D%22saturnBody%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e3cb98%22/%3E%3Cstop%20offset%3D%2240%25%22%20stop-color%3D%22%23cbb17b%22/%3E%3Cstop%20offset%3D%2270%25%22%20stop-color%3D%22%23b09562%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238c7344%22/%3E%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23deepVoid%29%22/%3E%20%3Cg%20fill%3D%22%23ffffff%22%20opacity%3D%220.7%22%3E%20%3Ccircle%20cx%3D%22140%22%20cy%3D%22100%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22220%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%2290%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22890%22%20cy%3D%22110%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%221060%22%20cy%3D%22240%22%20r%3D%221.4%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22520%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22980%22%20cy%3D%22540%22%20r%3D%222%22/%3E%20%3C/g%3E%20%3C%21--%20Back%20Rings%20--%3E%20%3Cg%20transform%3D%22translate%28600%2C%20340%29%20rotate%28-18%29%22%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%22340%22%20ry%3D%2260%22%20fill%3D%22none%22%20stroke%3D%22%23d5be8a%22%20stroke-width%3D%2226%22%20opacity%3D%220.75%22/%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%22300%22%20ry%3D%2252%22%20fill%3D%22none%22%20stroke%3D%22%23010105%22%20stroke-width%3D%226%22/%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%22270%22%20ry%3D%2246%22%20fill%3D%22none%22%20stroke%3D%22%23ba9e68%22%20stroke-width%3D%2216%22%20opacity%3D%220.6%22/%3E%20%3C/g%3E%20%3C%21--%20Planet%20Body%20--%3E%20%3Ccircle%20cx%3D%22600%22%20cy%3D%22340%22%20r%3D%22115%22%20fill%3D%22url%28%23saturnBody%29%22/%3E%20%3C%21--%20Front%20Rings%20--%3E%20%3Cg%20transform%3D%22translate%28600%2C%20340%29%20rotate%28-18%29%22%3E%20%3Cpath%20d%3D%22M%20-340%200%20A%20340%2060%200%200%200%20340%200%22%20fill%3D%22none%22%20stroke%3D%22%23d5be8a%22%20stroke-width%3D%2226%22%20opacity%3D%220.9%22/%3E%20%3Cpath%20d%3D%22M%20-300%200%20A%20300%2052%200%200%200%20300%200%22%20fill%3D%22none%22%20stroke%3D%22%23010105%22%20stroke-width%3D%226%22/%3E%20%3Cpath%20d%3D%22M%20-270%200%20A%20270%2046%200%200%200%20270%200%22%20fill%3D%22none%22%20stroke%3D%22%23ba9e68%22%20stroke-width%3D%2216%22%20opacity%3D%220.7%22/%3E%20%3C/g%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300e5ff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3EPLANETARY%20ASTROPHOTOGRAPHY%20%26bull%3B%20CASSINI%20DIVISION%3C/text%3E%20%3C/svg%3E"
-                alt="Saturn Planetary Imaging">
-              <div class="home-carousel-overlay">
-                <span class="home-slide-tag"><i class="fa-solid fa-ring"></i> Planetary &bull; High-Magnification
-                  Stack</span>
-                <h3 class="home-slide-title">Saturn & Its Majestic Ring System</h3>
-                <p class="home-slide-desc">
-                  Planetary view capturing the prominent Cassini Division, shadow contours, and subtle atmospheric cloud
-                  banding.
-                </p>
-              </div>
-            </div>
-
-            <!-- Slide 5 -->
-            <div class="home-carousel-slide" data-index="4">
-              <img
-                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22nightSky%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23020512%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23071b38%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230a2c52%22/%3E%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23nightSky%29%22/%3E%20%3C%21--%20Constellation%20lines%20--%3E%20%3Cg%20stroke%3D%22rgba%280%2C%20229%2C%20255%2C%200.45%29%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%223%2C3%22%20fill%3D%22none%22%3E%20%3Cpolyline%20points%3D%22280%2C140%20340%2C110%20410%2C160%20480%2C130%20520%2C200%22/%3E%20%3Cpolyline%20points%3D%22720%2C100%20800%2C70%20860%2C130%20940%2C90%20990%2C170%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%20%3Ccircle%20cx%3D%22280%22%20cy%3D%22140%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22110%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%22410%22%20cy%3D%22160%22%20r%3D%223.2%22/%3E%3Ccircle%20cx%3D%22480%22%20cy%3D%22130%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22200%22%20r%3D%223%22/%3E%20%3Ccircle%20cx%3D%22720%22%20cy%3D%22100%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%22800%22%20cy%3D%2270%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%22860%22%20cy%3D%22130%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22940%22%20cy%3D%2290%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22990%22%20cy%3D%22170%22%20r%3D%222.5%22/%3E%20%3C%21--%20random%20stars%20--%3E%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2280%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%2260%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%221100%22%20cy%3D%22120%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22300%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%221060%22%20cy%3D%22320%22%20r%3D%221.5%22/%3E%20%3C/g%3E%20%3C%21--%20Hill%20%26%20Telescope%20Observers%20Silhouette%20--%3E%20%3Cpath%20d%3D%22M%200%20700%20Q%20400%20500%20800%20530%20T%201200%20520%20L%201200%20700%20Z%22%20fill%3D%22%2301060e%22/%3E%20%3C%21--%20Telescope%20on%20tripod%20--%3E%20%3Cline%20x1%3D%22560%22%20y1%3D%22560%22%20x2%3D%22590%22%20y2%3D%22460%22%20stroke%3D%22%2300e5ff%22%20stroke-width%3D%224%22/%3E%20%3Cline%20x1%3D%22620%22%20y1%3D%22560%22%20x2%3D%22590%22%20y2%3D%22460%22%20stroke%3D%22%2300e5ff%22%20stroke-width%3D%224%22/%3E%20%3Cline%20x1%3D%22590%22%20y1%3D%22560%22%20x2%3D%22590%22%20y2%3D%22460%22%20stroke%3D%22%2300e5ff%22%20stroke-width%3D%223%22/%3E%20%3Crect%20x%3D%22540%22%20y%3D%22440%22%20width%3D%22100%22%20height%3D%2224%22%20rx%3D%226%22%20transform%3D%22rotate%28-30%20590%20452%29%22%20fill%3D%22%23cceeff%22/%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300e5ff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3ECAMPUS%20STARGAZING%20COMMUNITY%20%26bull%3B%20CAMPUS%20OBSERVATION%3C/text%3E%20%3C/svg%3E"
-                alt="Campus Stargazing Camp">
-              <div class="home-carousel-overlay">
-                <span class="home-slide-tag"><i class="fa-solid fa-users"></i> Campus Stargazing &bull; Olympus & Nikon
-                  Optics</span>
-                <h3 class="home-slide-title">Community Sky Observation Nights</h3>
-                <p class="home-slide-desc">
-                  Students and astronomy enthusiasts gathered on the field with telescopes and binoculars for
-                  constellation tracking and planetary observing.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Controls -->
-          <button class="home-carousel-arrow home-arrow-prev" id="homePrevBtn" aria-label="Previous Slide">
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
-          <button class="home-carousel-arrow home-arrow-next" id="homeNextBtn" aria-label="Next Slide">
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-
-          <!-- Slide Dots -->
-          <div class="home-carousel-dots" id="homeDots">
-            <span class="home-carousel-dot active" onclick="setHomeSlide(0)"></span>
-            <span class="home-carousel-dot" onclick="setHomeSlide(1)"></span>
-            <span class="home-carousel-dot" onclick="setHomeSlide(2)"></span>
-            <span class="home-carousel-dot" onclick="setHomeSlide(3)"></span>
-            <span class="home-carousel-dot" onclick="setHomeSlide(4)"></span>
-          </div>
-        </div>
-
-        <div style="text-align: center; margin-top: 15px;">
-          <a href="gallery.html" class="btn-cta btn-cta-primary" style="font-size: 1.05rem; padding: 13px 30px;">
-            <i class="fa-solid fa-images"></i> Explore Dedicated Gallery & High-Res Showcase <i
-              class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Resources Hyperlink Showcase Hub (Wedged between Gallery and Events) -->
-  <section class="content-section" id="resources">
-    <div class="container">
-      <div class="resources-hyperlink-box">
-        <div class="resources-hyperlink-header">
-          <div>
-            <span class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Academic & Observation
-              Repository</span>
-            <h2 class="section-title">Resources & Publications Hub</h2>
-            <p class="section-subtitle">
-              Explore our comprehensive student-curated knowledge base, research-grade software pipelines, academic
-              textbooks, observational guides, and club publications.
-            </p>
-          </div>
-          <div>
-            <a href="resources.html" class="btn-cta btn-cta-primary resources-main-btn">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Full Resources Hub
-            </a>
-          </div>
-        </div>
-
-        <!-- Subpages and Curated Collections Grid -->
-        <div class="resources-subpages-grid">
-          <!-- Subpage 1: Articles -->
-          <a href="articles.html" class="resource-subpage-card">
-            <div class="subpage-icon-wrap">
-              <i class="fa-solid fa-newspaper"></i>
-            </div>
-            <div class="subpage-info">
-              <span class="subpage-badge">Subpage</span>
-              <h3>Articles & Deep Dives</h3>
-              <p>Student essays, astronomical write-ups, deep sky explainers, and astrophotography techniques written by
-                IBAC members.</p>
-              <span class="subpage-link-label">Browse Articles Subpage <i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-          </a>
-
-          <!-- Subpage 2: Newsletters -->
-          <a href="newsletters.html" class="resource-subpage-card">
-            <div class="subpage-icon-wrap">
-              <i class="fa-solid fa-scroll"></i>
-            </div>
-            <div class="subpage-info">
-              <span class="subpage-badge">Subpage</span>
-              <h3>Club Newsletters</h3>
-              <p>Official semester and monthly editions covering sky observation reports, celestial calendars, and club
-                achievements.</p>
-              <span class="subpage-link-label">Read Newsletters Subpage <i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-          </a>
-
-          <!-- Curated Category: Textbooks -->
-          <a href="resources.html#tab-books" class="resource-subpage-card">
-            <div class="subpage-icon-wrap">
-              <i class="fa-solid fa-book-journal-whills"></i>
-            </div>
-            <div class="subpage-info">
-              <span class="subpage-badge">Curated Archive</span>
-              <h3>Textbooks & Lecture Notes</h3>
-              <p>Core academic references including Carroll & Ostlie, Barbara Ryden, field star charts, and colloquia
-                lecture slides.</p>
-              <span class="subpage-link-label">Explore Books & Notes <i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-          </a>
-
-          <!-- Curated Category: Tools & Ephemerides -->
-          <a href="resources.html#tab-tools" class="resource-subpage-card">
-            <div class="subpage-icon-wrap">
-              <i class="fa-solid fa-laptop-code"></i>
-            </div>
-            <div class="subpage-info">
-              <span class="subpage-badge">Software Toolkit</span>
-              <h3>Tools & Observation Software</h3>
-              <p>AstroPy reduction pipelines, Stellarium sky tracking, SAOImage DS9 aperture photometry, and transit
-                planners.</p>
-              <span class="subpage-link-label">Explore Software & Tools <i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Events Subsection (Placed before Team subsection) -->
+  <!-- Events Subsection (after About) -->
   <section class="content-section section-cosmic" id="events">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Campus Activities & Astronomical Calendar</span>
         <h2 class="section-title">Events & Stargazing</h2>
         <p class="section-subtitle">
           From our annual flagship festival Hunting the Heavens (HTH) to the IBAC 101 orientation series and hands-on
@@ -2342,23 +2210,23 @@
       <div class="events-toolbar">
         <div class="events-filter-bar">
           <button class="event-filter-btn active" data-filter="all">
-            <i class="fa-solid fa-layer-group"></i> All Events <span class="filter-count">6</span>
+            All Events <span class="filter-count">6</span>
           </button>
           <button class="event-filter-btn" data-filter="upcoming">
-            <i class="fa-solid fa-sparkles"></i> Upcoming <span class="filter-badge-pulse"></span> <span
+            Upcoming <span class="filter-badge-pulse"></span> <span
               class="filter-count">2</span>
           </button>
           <button class="event-filter-btn" data-filter="past">
-            <i class="fa-solid fa-clock-rotate-left"></i> Past Sessions <span class="filter-count">4</span>
+            Past Sessions <span class="filter-count">4</span>
           </button>
         </div>
 
         <div class="events-view-switcher">
           <button class="view-switch-btn active" id="viewTimelineBtn" title="Switch to Timeline View">
-            <i class="fa-solid fa-timeline"></i> Timeline View
+            Timeline View
           </button>
           <button class="view-switch-btn" id="viewGridBtn" title="Switch to Card Grid View">
-            <i class="fa-solid fa-border-all"></i> Grid View
+            Grid View
           </button>
         </div>
       </div>
@@ -2374,11 +2242,11 @@
           </div>
           <div class="timeline-card">
             <div class="timeline-card-header">
-              <span class="timeline-date-badge"><i class="fa-regular fa-calendar-check"></i> 7th September 2026</span>
-              <span class="status-badge status-completed"><i class="fa-solid fa-circle-check"></i> Completed</span>
+              <span class="timeline-date-badge">7th September 2026</span>
+              <span class="status-badge status-completed">Completed</span>
             </div>
             <div>
-              <span class="event-tag tag-workshop"><i class="fa-solid fa-book-open"></i> IBAC 101 &bull; Session
+              <span class="event-tag tag-workshop">IBAC 101 &bull; Session
                 1</span>
               <h3>IBAC 101: Cosmic Foundations & Orientation</h3>
               <p class="event-desc">
@@ -2387,9 +2255,9 @@
                 constellations, and an overview of IBAC club projects and upcoming observation expeditions.
               </p>
               <div class="timeline-highlights">
-                <span class="highlight-pill"><i class="fa-solid fa-compass"></i> Celestial Coordinates</span>
-                <span class="highlight-pill"><i class="fa-solid fa-users"></i> Club Roadmap & Stargazing</span>
-                <span class="highlight-pill"><i class="fa-solid fa-star"></i> Naked-Eye Sky Navigation</span>
+                <span class="highlight-pill">Celestial Coordinates</span>
+                <span class="highlight-pill">Club Roadmap & Stargazing</span>
+                <span class="highlight-pill">Naked-Eye Sky Navigation</span>
               </div>
             </div>
             <div class="event-footer-meta">
@@ -2406,11 +2274,11 @@
           </div>
           <div class="timeline-card">
             <div class="timeline-card-header">
-              <span class="timeline-date-badge"><i class="fa-regular fa-calendar-check"></i> 9th September 2026</span>
-              <span class="status-badge status-completed"><i class="fa-solid fa-circle-check"></i> Completed</span>
+              <span class="timeline-date-badge">9th September 2026</span>
+              <span class="status-badge status-completed">Completed</span>
             </div>
             <div>
-              <span class="event-tag tag-workshop"><i class="fa-solid fa-sliders"></i> IBAC 101 &bull; Session 2</span>
+              <span class="event-tag tag-workshop">IBAC 101 &bull; Session 2</span>
               <h3>IBAC 101: Astrophotography & Sky Tools</h3>
               <p class="event-desc">
                 The second installment of IBAC 101 dedicated to software tools and digital imaging. Interactive workshop
@@ -2418,9 +2286,9 @@
                 astrophotography, sensor ISO calibrations, exposure settings, and frame stacking workflows.
               </p>
               <div class="timeline-highlights">
-                <span class="highlight-pill"><i class="fa-solid fa-laptop-code"></i> Stellarium Planetarium</span>
-                <span class="highlight-pill"><i class="fa-solid fa-camera"></i> Mobile & DSLR Imaging</span>
-                <span class="highlight-pill"><i class="fa-solid fa-layer-group"></i> Deep-Sky Stacking</span>
+                <span class="highlight-pill">Stellarium Planetarium</span>
+                <span class="highlight-pill">Mobile & DSLR Imaging</span>
+                <span class="highlight-pill">Deep-Sky Stacking</span>
               </div>
             </div>
             <div class="event-footer-meta">
@@ -2437,11 +2305,11 @@
           </div>
           <div class="timeline-card">
             <div class="timeline-card-header">
-              <span class="timeline-date-badge"><i class="fa-regular fa-calendar-check"></i> 11th September 2026</span>
-              <span class="status-badge status-completed"><i class="fa-solid fa-circle-check"></i> Completed</span>
+              <span class="timeline-date-badge">11th September 2026</span>
+              <span class="status-badge status-completed">Completed</span>
             </div>
             <div>
-              <span class="event-tag tag-observation"><i class="fa-solid fa-eye"></i> IBAC 101 &bull; Session 3</span>
+              <span class="event-tag tag-observation">IBAC 101 &bull; Session 3</span>
               <h3>IBAC 101: Telescopes & Night Observation</h3>
               <p class="event-desc">
                 The hands-on finale of the IBAC 101 series! Students assembled and collimated our 6" Dobsonian reflector
@@ -2449,9 +2317,9 @@
                 Dome for live telescope tracking of lunar craters and Saturn's rings.
               </p>
               <div class="timeline-highlights">
-                <span class="highlight-pill"><i class="fa-solid fa-wrench"></i> 6" Dobsonian Assembly</span>
-                <span class="highlight-pill"><i class="fa-solid fa-ring"></i> Saturn & Lunar Tracking</span>
-                <span class="highlight-pill"><i class="fa-solid fa-building"></i> AB1 Dome Facility Tour</span>
+                <span class="highlight-pill">6" Dobsonian Assembly</span>
+                <span class="highlight-pill">Saturn & Lunar Tracking</span>
+                <span class="highlight-pill">AB1 Dome Facility Tour</span>
               </div>
             </div>
             <div class="event-footer-meta">
@@ -2468,27 +2336,26 @@
           </div>
           <div class="timeline-card card-placeholder-special">
             <div class="timeline-card-header">
-              <span class="timeline-date-badge"><i class="fa-regular fa-clock"></i> Early November 2026</span>
-              <span class="status-badge status-placeholder"><i class="fa-solid fa-hourglass-half"></i> Upcoming
-                Placeholder</span>
+              <span class="timeline-date-badge">Early November 2026</span>
+              <span class="status-badge status-placeholder">Upcoming</span>
             </div>
             <div>
-              <span class="event-tag tag-campus"><i class="fa-solid fa-meteor"></i> Campus Stargazing Camp</span>
+              <span class="event-tag tag-campus">Campus Stargazing Camp</span>
               <h3>Autumn Night-Sky Observation Session</h3>
               <p class="event-desc">
-                <em>[Placeholder Session]</em> Scheduled midnight stargazing camp taking advantage of crisp early winter
+                Scheduled midnight stargazing camp taking advantage of crisp early winter
                 dark skies. We will deploy our fleet of high-aperture Dobsonian telescopes and wide-field tracking rigs
                 on the fields to observe Jupiter's Great Red Spot, Saturn's rings, the Pleiades cluster, and the Orion
                 Nebula.
               </p>
               <div class="timeline-highlights">
-                <span class="highlight-pill"><i class="fa-solid fa-binoculars"></i> High-Aperture Stargazing</span>
-                <span class="highlight-pill"><i class="fa-solid fa-circle"></i> Jupiter & Galilean Moons</span>
-                <span class="highlight-pill"><i class="fa-solid fa-cloud-moon"></i> Orion Nebula & Pleiades</span>
+                <span class="highlight-pill">High-Aperture Stargazing</span>
+                <span class="highlight-pill">Jupiter & Galilean Moons</span>
+                <span class="highlight-pill">Orion Nebula & Pleiades</span>
               </div>
             </div>
             <div class="event-footer-meta">
-              <span style="color: #ffb703;"><i class="fa-solid fa-cloud-sun"></i> Window: Early Nov (TBD)</span>
+              <span style="color: #cfc6f7;"><i class="fa-solid fa-cloud-sun"></i> Window: Early Nov (TBD)</span>
               <span><i class="fa-solid fa-location-dot"></i> IISERB Main Ground & Staging Area</span>
             </div>
           </div>
@@ -2502,14 +2369,14 @@
           <div class="timeline-card card-flagship-special">
             <div class="timeline-card-header">
               <span class="timeline-date-badge"
-                style="background: rgba(255, 209, 102, 0.15); border-color: rgba(255, 209, 102, 0.45); color: #ffd166;">
-                <i class="fa-regular fa-calendar-star"></i> 12th January 2027
+                style="background: rgba(252, 211, 77, 0.15); border-color: rgba(252, 211, 77, 0.45); color: #fcd34d;">
+                12th January 2027
               </span>
-              <span class="status-badge status-flagship"><i class="fa-solid fa-crown"></i> Yearly Event &bull;
+              <span class="status-badge status-flagship">Yearly Event &bull;
                 Flagship</span>
             </div>
             <div>
-              <span class="event-tag tag-flagship"><i class="fa-solid fa-award"></i> Flagship Annual Fest</span>
+              <span class="event-tag tag-flagship">Flagship Annual Fest</span>
               <h3>Hunting the Heavens (HTH 2027)</h3>
               <p class="event-desc">
                 IBAC's signature annual inter-college astronomy festival, held as our premier yearly event! Students
@@ -2518,51 +2385,19 @@
                 sprints, keynote astrophysics seminars, and an all-night Messier observation marathon under dark skies.
               </p>
               <div class="timeline-highlights">
-                <span class="highlight-pill"><i class="fa-solid fa-map-location-dot"></i> Cosmic Treasure Hunt</span>
-                <span class="highlight-pill"><i class="fa-solid fa-question"></i> National Astro-Quiz</span>
-                <span class="highlight-pill"><i class="fa-solid fa-camera"></i> Astrophotography Expo</span>
-                <span class="highlight-pill"><i class="fa-solid fa-star-half-stroke"></i> All-Night Messier Camp</span>
+                <span class="highlight-pill">Cosmic Treasure Hunt</span>
+                <span class="highlight-pill">National Astro-Quiz</span>
+                <span class="highlight-pill">Astrophotography Expo</span>
+                <span class="highlight-pill">All-Night Messier Camp</span>
               </div>
             </div>
             <div class="event-footer-meta">
-              <span style="color: #ffd166;"><i class="fa-regular fa-calendar-days" style="color: #ffd166;"></i> 12th
+              <span style="color: #fcd34d;"><i class="fa-regular fa-calendar-days" style="color: #fcd34d;"></i> 12th
                 January 2027</span>
               <span><i class="fa-solid fa-location-dot"></i> IISER Bhopal Campus (LHC & Dome)</span>
             </div>
           </div>
         </div>
-
-        <!-- 6. Space Mission Livestreams (Past / Ongoing) -->
-        <div class="timeline-item timeline-right" data-category="past">
-          <div class="timeline-marker">
-            <i class="fa-solid fa-tower-broadcast"></i>
-          </div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-date-badge"><i class="fa-solid fa-satellite"></i> Milestone Broadcasts</span>
-              <span class="status-badge status-completed"><i class="fa-solid fa-check"></i> Campus Milestone</span>
-            </div>
-            <div>
-              <span class="event-tag tag-broadcast"><i class="fa-solid fa-tv"></i> Mission Screenings & Solar</span>
-              <h3>Space Mission Livestreams & Solar Sessions</h3>
-              <p class="event-desc">
-                Live-screened milestone astrophysics and space missions on LHC theater screens — including the
-                Chandrayaan-3 lunar landing and Aditya-L1 solar launch, drawing hundreds of students — alongside
-                certified Baader solar projection observations for solar eclipses and sunspots.
-              </p>
-              <div class="timeline-highlights">
-                <span class="highlight-pill"><i class="fa-solid fa-moon"></i> Chandrayaan-3 Landing</span>
-                <span class="highlight-pill"><i class="fa-solid fa-sun"></i> Aditya-L1 Launch Watch</span>
-                <span class="highlight-pill"><i class="fa-solid fa-circle-dot"></i> Baader Solar Projections</span>
-              </div>
-            </div>
-            <div class="event-footer-meta">
-              <span><i class="fa-solid fa-satellite-dish"></i> ISRO &bull; NASA Missions</span>
-              <span><i class="fa-solid fa-location-dot"></i> LHC Big Screen & Main Grounds</span>
-            </div>
-          </div>
-        </div>
-
       </div>
 
       <!-- ==================== GRID VIEW (ALTERNATIVE VIEW) ==================== -->
@@ -2571,7 +2406,7 @@
         <div class="event-card card-flagship-special" data-category="upcoming">
           <div class="event-top">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="event-tag tag-flagship"><i class="fa-solid fa-crown"></i> Yearly Event</span>
+              <span class="event-tag tag-flagship">Yearly Event</span>
               <span class="status-badge status-flagship">Upcoming 2027</span>
             </div>
             <h3>Hunting the Heavens (HTH 2027)</h3>
@@ -2582,7 +2417,7 @@
             </p>
           </div>
           <div class="event-footer-meta">
-            <span style="color: #ffd166;"><i class="fa-regular fa-calendar-days" style="color: #ffd166;"></i> 12th
+            <span style="color: #fcd34d;"><i class="fa-regular fa-calendar-days" style="color: #fcd34d;"></i> 12th
               January 2027</span>
             <span><i class="fa-solid fa-location-dot"></i> IISERB Campus</span>
           </div>
@@ -2592,18 +2427,18 @@
         <div class="event-card card-placeholder-special" data-category="upcoming">
           <div class="event-top">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="event-tag tag-campus"><i class="fa-solid fa-eye"></i> Stargazing Camp</span>
-              <span class="status-badge status-placeholder">Placeholder</span>
+              <span class="event-tag tag-campus">Stargazing Camp</span>
+              <span class="status-badge status-placeholder">Upcoming</span>
             </div>
             <h3>Autumn Observation Session</h3>
             <p class="event-desc">
-              <em>[Placeholder Session]</em> Hands-on telescope camp deploying our high-magnification Dobsonian
+              Hands-on telescope camp deploying our high-magnification Dobsonian
               telescopes and tracking rigs. Observers track Saturn's rings, Jupiter's moons, Orion Nebula, and the
               Pleiades.
             </p>
           </div>
           <div class="event-footer-meta">
-            <span style="color: #ffb703;"><i class="fa-regular fa-clock" style="color: #ffb703;"></i> Early November
+            <span style="color: #cfc6f7;"><i class="fa-regular fa-clock" style="color: #cfc6f7;"></i> Early November
               2026</span>
             <span><i class="fa-solid fa-location-dot"></i> IISERB Main Ground</span>
           </div>
@@ -2613,7 +2448,7 @@
         <div class="event-card" data-category="past">
           <div class="event-top">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="event-tag tag-workshop"><i class="fa-solid fa-book-open"></i> IBAC 101 &bull; Day 1</span>
+              <span class="event-tag tag-workshop">IBAC 101 &bull; Day 1</span>
               <span class="status-badge status-completed">Completed</span>
             </div>
             <h3>IBAC 101: Cosmic Foundations</h3>
@@ -2632,7 +2467,7 @@
         <div class="event-card" data-category="past">
           <div class="event-top">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="event-tag tag-workshop"><i class="fa-solid fa-camera"></i> IBAC 101 &bull; Day 2</span>
+              <span class="event-tag tag-workshop">IBAC 101 &bull; Day 2</span>
               <span class="status-badge status-completed">Completed</span>
             </div>
             <h3>IBAC 101: Astrophotography & Tools</h3>
@@ -2651,7 +2486,7 @@
         <div class="event-card" data-category="past">
           <div class="event-top">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="event-tag tag-observation"><i class="fa-solid fa-binoculars"></i> IBAC 101 &bull; Day
+              <span class="event-tag tag-observation">IBAC 101 &bull; Day
                 3</span>
               <span class="status-badge status-completed">Completed</span>
             </div>
@@ -2671,7 +2506,7 @@
         <div class="event-card" data-category="past">
           <div class="event-top">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="event-tag tag-broadcast"><i class="fa-solid fa-tower-broadcast"></i> Livestreams</span>
+              <span class="event-tag tag-broadcast">Livestreams</span>
               <span class="status-badge status-completed">Milestone</span>
             </div>
             <h3>Space Mission Livestreams</h3>
@@ -2690,7 +2525,7 @@
       <!-- Subscribe to Event Alert Emails Callout -->
       <div class="event-subscribe-card">
         <div class="event-sub-info">
-          <h3><i class="fa-solid fa-bell"></i> Subscribe to Our Event Alert Emails</h3>
+          <h3>Subscribe to Our Event Alert Emails</h3>
           <p>
             Never miss any cosmic and IBAC events. Get updates about upcoming club talks, observation sessions, the
             annual Hunting the Heavens fest, and celestial phenomena!
@@ -2698,7 +2533,7 @@
         </div>
         <a href="https://forms.gle/XQXwA9U4BSzuxuBT9" target="_blank" rel="noopener noreferrer"
           class="btn-cta btn-cta-primary" style="white-space: nowrap; padding: 14px 28px;">
-          <i class="fa-solid fa-paper-plane"></i> Subscribe to Event Alert Emails
+          Subscribe to Event Alert Emails
         </a>
       </div>
 
@@ -2709,30 +2544,18 @@
   <section class="content-section" id="team">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Tenure 2026-27</span>
         <h2 class="section-title">Our People</h2>
         <p class="section-subtitle">
-          Meet the leaders, researchers, core organizers, advisors, and illustrious alumni who shape the IISER Bhopal
-          Astronomy Club.
+          Meet the faculty advisor, coordinators, domain heads, core committee and advisors who run the IISER Bhopal
+          Astronomy Club today. Our founder and alumni are part of <a href="#about" class="inline-link">the club's history</a>.
         </p>
-      </div>
-
-      <!-- Filter bar for members -->
-      <div class="team-filter-bar">
-        <button class="team-filter-btn active" data-filter="all">All Members</button>
-        <button class="team-filter-btn" data-filter="faculty">Faculty Advisor</button>
-        <button class="team-filter-btn" data-filter="coordinators">Coordinators</button>
-        <button class="team-filter-btn" data-filter="domain-heads">Domain Heads</button>
-        <button class="team-filter-btn" data-filter="core">Core Committee</button>
-        <button class="team-filter-btn" data-filter="advisors">Advisors</button>
-        <button class="team-filter-btn" data-filter="alumni-founder">Founder & Alumni</button>
       </div>
 
       <!-- Rendered Categorized Team Members -->
       <div id="teamContainer">
 
         <div class="team-subgroup" data-category-group="faculty">
-          <h3 class="team-group-title"><i class="fa-solid fa-star-of-david"></i> Faculty Advisor</h3>
+          <h3 class="team-group-title">Faculty Advisor</h3>
           <div class="page-wrapper">
 
             <div class="profile-box" data-category="faculty">
@@ -2758,7 +2581,7 @@
         </div>
 
         <div class="team-subgroup" data-category-group="coordinators">
-          <h3 class="team-group-title"><i class="fa-solid fa-star-of-david"></i> Club Coordinators</h3>
+          <h3 class="team-group-title">Club Coordinators</h3>
           <div class="page-wrapper">
 
             <div class="profile-box" data-category="coordinators">
@@ -2801,7 +2624,7 @@
         </div>
 
         <div class="team-subgroup" data-category-group="domain-heads">
-          <h3 class="team-group-title"><i class="fa-solid fa-star-of-david"></i> Domain Heads</h3>
+          <h3 class="team-group-title">Domain Heads</h3>
           <div class="page-wrapper">
 
             <div class="profile-box" data-category="domain-heads">
@@ -2811,7 +2634,7 @@
               </div>
               <h3 class="mem_name">Deeptanshu Giri</h3>
               <h4 class="mem_batch">IPHD (PHYSICS) 2024</h4>
-              <div class="mem_domain"><i class="fa-solid fa-feather-pointed"></i> Content Writing Head</div>
+              <div class="mem_domain">Content Writing Head</div>
 
               <div class="mem-social">
                 <a href="mailto: deeptanshu24@iiserb.ac.in" target="_blank" rel="noopener noreferrer"
@@ -2829,7 +2652,7 @@
               </div>
               <h3 class="mem_name">Sophronia Biswas</h3>
               <h4 class="mem_batch">BS-MS (PHYSICS) 2024</h4>
-              <div class="mem_domain"><i class="fa-solid fa-feather-pointed"></i> Content Writing Head</div>
+              <div class="mem_domain">Content Writing Head</div>
 
               <div class="mem-social">
                 <a href="mailto: sophronia24@iiserb.ac.in" target="_blank" rel="noopener noreferrer"
@@ -2850,7 +2673,7 @@
               </div>
               <h3 class="mem_name">Koustav Patra</h3>
               <h4 class="mem_batch">BS (EECS) 2024</h4>
-              <div class="mem_domain"><i class="fa-solid fa-code"></i> WebDev Head</div>
+              <div class="mem_domain">WebDev Head</div>
 
               <div class="mem-social">
                 <a href="mailto: koustav24@iiserb.ac.in" target="_blank" rel="noopener noreferrer"
@@ -2865,8 +2688,10 @@
         </div>
 
         <div class="team-subgroup" data-category-group="core">
-          <h3 class="team-group-title"><i class="fa-solid fa-star-of-david"></i> The Core Committee</h3>
-          <div class="page-wrapper">
+          <h3 class="team-group-title">The Core Committee</h3>
+          <div class="team-row" data-team-row>
+            <button class="team-row-arrow team-row-prev" type="button" aria-label="Previous members"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="page-wrapper team-row-track" tabindex="0" aria-label="Core committee members, scroll sideways">
             <div class="profile-box" data-category="core">
               <div class="profile-img-wrap">
                 <img src="images/Group/pics/Anushka Singh.jpg" alt="Anushka Singh" loading="lazy">
@@ -3045,11 +2870,13 @@
                   class="social-icon-btn" title="Vaibhav Verma on Instagram"><i class="fa-brands fa-instagram"></i></a>
               </div>
             </div>
+            </div>
+            <button class="team-row-arrow team-row-next" type="button" aria-label="More members"><i class="fa-solid fa-chevron-right"></i></button>
           </div>
         </div>
 
         <div class="team-subgroup" data-category-group="advisors">
-          <h3 class="team-group-title"><i class="fa-solid fa-star-of-david"></i> Club Advisors</h3>
+          <h3 class="team-group-title">Club Advisors</h3>
           <div class="page-wrapper">
 
             <div class="profile-box" data-category="advisors">
@@ -3132,216 +2959,207 @@
           </div>
         </div>
 
-        <div class="team-subgroup" data-category-group="founder">
-          <h3 class="team-group-title"><i class="fa-solid fa-star-of-david"></i> Club Founder</h3>
-          <div class="page-wrapper">
+      </div>
+    </div>
+  </section>
 
-            <div class="profile-box" data-category="founder">
-              <div class="profile-img-wrap">
-                <img src="images/Group/pics/Navin Sridhar.png" alt="Navin Sridhar" loading="lazy">
-                <span class="member-role-badge">Founder</span>
-              </div>
-              <h3 class="mem_name">Navin Sridhar</h3>
-              <h4 class="mem_batch">Alumnus (BS-MS 2013)</h4>
-              <div class="mem_detail">Ph.D. in Astrophysics from Columbia University New York,</div>
-              <div class="mem_about">NASA FINESST and AAS National Osterbrock Leadership fellow. I research on various
-                aspects of high energy astrophysics and multimessenger signals from binary stars</div>
-              <div class="mem-social">
-                <a href="mailto: navin.sridhar@columbia.edu" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Email Navin Sridhar"><i class="fa-solid fa-envelope"></i></a><a
-                  href="http://www.columbia.edu/~ns3316/" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Navin Sridhar Personal Profile"><i class="fa-solid fa-globe"></i></a><a
-                  href="https://www.instagram.com/navinsridhar/" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Navin Sridhar on Instagram"><i class="fa-brands fa-instagram"></i></a>
-              </div>
-            </div>
+  <!-- Resources Hyperlink Showcase Hub (after Team) -->
+  <section class="content-section" id="resources">
+    <div class="container">
+      <div class="resources-hyperlink-box">
+        <div class="resources-hyperlink-header">
+          <div>
+            <h2 class="section-title">Resources & Publications Hub</h2>
+            <p class="section-subtitle">
+              Explore our comprehensive student-curated knowledge base, research-grade software pipelines, academic
+              textbooks, observational guides, and club publications.
+            </p>
+          </div>
+          <div>
+            <a href="resources.html" class="btn-cta btn-cta-primary resources-main-btn">
+              Open Full Resources Hub
+            </a>
           </div>
         </div>
 
-        <div class="team-subgroup" data-category-group="alumni">
-          <h3 class="team-group-title"><i class="fa-solid fa-star-of-david"></i> Esteemed Alumni</h3>
-          <div class="page-wrapper">
+        <!-- Subpages and Curated Collections Grid -->
+        <div class="resources-subpages-grid">
+          <!-- Subpage 1: Articles -->
+          <a href="articles.html" class="resource-subpage-card">
+            <div class="subpage-icon-wrap">
+              <i class="fa-solid fa-newspaper"></i>
+            </div>
+            <div class="subpage-info">
+              <span class="subpage-badge">Subpage</span>
+              <h3>Articles & Deep Dives</h3>
+              <p>Student essays, astronomical write-ups, deep sky explainers, and astrophotography techniques written by
+                IBAC members.</p>
+              <span class="subpage-link-label">Browse Articles Subpage <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
 
-            <div class="profile-box" data-category="alumni">
-              <div class="profile-img-wrap">
-                <img src="images/Group/pics/Parth Nayak.png" alt="Parth Nayak" loading="lazy">
-                <span class="member-role-badge">Alumnus</span>
-              </div>
-              <h3 class="mem_name">Parth Nayak</h3>
-              <h4 class="mem_batch">Alumnus (BS-MS 2015)</h4>
-              <div class="mem_detail">Doctoral Student at Ludwig-Maximilians-Universität München</div>
-              <div class="mem_about">I like to introduce myself as a keen student of physics and astronomy. I am a
-                graduate medalist from IISER Bhopal, India. I am currently employed as a doctoral student at LMU Munich,
-                working on deep learning techniques in the field of cosmology.</div>
-              <div class="mem-social">
-                <a href="mailto: #" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
-                  title="Email Parth Nayak"><i class="fa-solid fa-envelope"></i></a><a
-                  href="https://www.linkedin.com/in/parth-nayak-837a651b6?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BLDNOv441S96DG7geya3XWA%3D%3D"
-                  target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Parth Nayak on LinkedIn"><i
-                    class="fa-brands fa-linkedin"></i></a>
+          <!-- Subpage 2: Newsletters -->
+          <a href="newsletters.html" class="resource-subpage-card">
+            <div class="subpage-icon-wrap">
+              <i class="fa-solid fa-scroll"></i>
+            </div>
+            <div class="subpage-info">
+              <span class="subpage-badge">Subpage</span>
+              <h3>Club Newsletters</h3>
+              <p>Official semester and monthly editions covering sky observation reports, celestial calendars, and club
+                achievements.</p>
+              <span class="subpage-link-label">Read Newsletters Subpage <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <!-- Curated Category: Textbooks -->
+          <a href="resources.html#tab-books" class="resource-subpage-card">
+            <div class="subpage-icon-wrap">
+              <i class="fa-solid fa-book-journal-whills"></i>
+            </div>
+            <div class="subpage-info">
+              <span class="subpage-badge">Curated Archive</span>
+              <h3>Textbooks & Lecture Notes</h3>
+              <p>Core academic references including Carroll & Ostlie, Barbara Ryden, field star charts, and colloquia
+                lecture slides.</p>
+              <span class="subpage-link-label">Explore Books & Notes <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <!-- Curated Category: Tools & Ephemerides -->
+          <a href="resources.html#tab-tools" class="resource-subpage-card">
+            <div class="subpage-icon-wrap">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div class="subpage-info">
+              <span class="subpage-badge">Software Toolkit</span>
+              <h3>Tools & Observation Software</h3>
+              <p>AstroPy reduction pipelines, Stellarium sky tracking, SAOImage DS9 aperture photometry, and transit
+                planners.</p>
+              <span class="subpage-link-label">Explore Software & Tools <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Subsection (after Resources) -->
+  <section class="content-section section-cosmic" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Cosmic Gallery</h2>
+        <p class="section-subtitle">
+          Capturing celestial wonders through our portable Dobsonians, solar scopes, and tracking astrograph rigs
+          across IISER Bhopal.
+        </p>
+      </div>
+
+      <div class="home-gallery-container">
+
+        <div class="home-carousel-wrapper" id="homeCarousel">
+          <div class="home-carousel-slides" id="homeCarouselSlides">
+            <!-- Slide 1 -->
+            <div class="home-carousel-slide active" data-index="0">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22nb1%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231c0736%22/%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23080214%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23020008%22/%3E%3C/radialGradient%3E%20%3CradialGradient%20id%3D%22glow1%22%20cx%3D%2242%25%22%20cy%3D%2245%25%22%20r%3D%2235%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22rgba%28255%2C%2045%2C%20120%2C%200.45%29%22/%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22rgba%28140%2C%2020%2C%20255%2C%200.15%29%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22transparent%22/%3E%3C/radialGradient%3E%20%3CradialGradient%20id%3D%22glow2%22%20cx%3D%2262%25%22%20cy%3D%2252%25%22%20r%3D%2232%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22rgba%280%2C%20210%2C%20255%2C%200.4%29%22/%3E%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22rgba%280%2C%2060%2C%20200%2C%200.1%29%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22transparent%22/%3E%3C/radialGradient%3E%20%3ClinearGradient%20id%3D%22dust%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%2230%25%22%20stop-color%3D%22transparent%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22rgba%28255%2C%20180%2C%2050%2C%200.18%29%22/%3E%3Cstop%20offset%3D%2270%25%22%20stop-color%3D%22transparent%22/%3E%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23nb1%29%22/%3E%20%3Ccircle%20cx%3D%22500%22%20cy%3D%22320%22%20r%3D%22340%22%20fill%3D%22url%28%23glow1%29%22/%3E%20%3Ccircle%20cx%3D%22720%22%20cy%3D%22380%22%20r%3D%22280%22%20fill%3D%22url%28%23glow2%29%22/%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23dust%29%22/%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2290%22%20r%3D%221.5%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22180%22%20r%3D%222%22%20opacity%3D%220.9%22/%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22110%22%20r%3D%221.2%22%20opacity%3D%220.75%22/%3E%20%3Ccircle%20cx%3D%22820%22%20cy%3D%2280%22%20r%3D%222.5%22%20opacity%3D%220.95%22/%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22210%22%20r%3D%221%22%20opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%221100%22%20cy%3D%22130%22%20r%3D%221.8%22%20opacity%3D%220.8%22/%3E%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22460%22%20r%3D%221.2%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22560%22%20r%3D%222%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22310%22%20r%3D%223.2%22%20opacity%3D%221%22/%3E%20%3Ccircle%20cx%3D%22550%22%20cy%3D%22270%22%20r%3D%222.2%22%20opacity%3D%220.9%22/%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22340%22%20r%3D%223%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22860%22%20cy%3D%22520%22%20r%3D%221.5%22%20opacity%3D%220.75%22/%3E%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22480%22%20r%3D%222%22%20opacity%3D%220.85%22/%3E%20%3C/g%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3EIBAC%20DEEP%20SPACE%20CAPTURE%20ARCHIVE%20%26bull%3B%20HIGH%20RESOLUTION%20ASTROPHOTOGRAPHY%3C/text%3E%20%3C/svg%3E"
+                alt="Deep Sky Nebula Astrophotography">
+              <div class="home-carousel-overlay">
+                <span class="home-slide-tag">Deep Sky &bull; Tracking Astrograph</span>
+                <h3 class="home-slide-title">Cosmic Emission Nebula & Star Nurseries</h3>
+                <p class="home-slide-desc">
+                  Long-exposure deep space astrophotography revealing ionized gas filaments, dark interstellar dust, and
+                  newborn star clusters.
+                </p>
               </div>
             </div>
 
-            <div class="profile-box" data-category="alumni">
-              <div class="profile-img-wrap">
-                <img src="images/Group/pics/Kavin Kumar.jpg" alt="N R Kavin Kumar" loading="lazy">
-                <span class="member-role-badge">Alumnus</span>
-              </div>
-              <h3 class="mem_name">N R Kavin Kumar</h3>
-              <h4 class="mem_batch">Alumnus (BS-MS 2018)</h4>
-              <div class="mem_detail">PhD student at ICRAR-University of Western Australia Perth.</div>
-              <div class="mem_about">I am currently working on SED fitting and separation of AGN and Star formation
-                components based on light received from galaxies from X ray all the way to Radio, combining various
-                surveys in different parts of the EM spectrum. Interned previously at NCRA-TIFR Pune and the University
-                of British Columbia, Vancouver. I have also been the Club Coordinator of the IISER Bhopal Astronomy club
-                and have led and organised various initiatives to popularise astronomy among the general public.</div>
-              <div class="mem-social">
-                <a href="mailto:nrkavin18@iiserb.ac.in" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Email N R Kavin Kumar"><i class="fa-solid fa-envelope"></i></a><a
-                  href="https://www.linkedin.com/in/kavin-kumar-n-r-b3a9b41aa?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BXcqCBgz1Q%2FilGtd6%2BwLv0g%3D%3D"
-                  target="_blank" rel="noopener noreferrer" class="social-icon-btn"
-                  title="N R Kavin Kumar on LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <!-- Slide 2 -->
+            <div class="home-carousel-slide" data-index="1">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22skyGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23020814%22/%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23051a36%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23082b4c%22/%3E%3C/linearGradient%3E%20%3CradialGradient%20id%3D%22aurora%22%20cx%3D%2250%25%22%20cy%3D%22100%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22rgba%280%2C%20229%2C%20255%2C%200.28%29%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22transparent%22/%3E%3C/radialGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23skyGrad%29%22/%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23aurora%29%22/%3E%20%3C%21--%20Milky%20Way%20band%20--%3E%20%3Cpath%20d%3D%22M%20150%200%20Q%20600%20350%201050%20700%22%20stroke%3D%22rgba%28255%2C%20230%2C%20200%2C%200.08%29%22%20stroke-width%3D%22240%22%20fill%3D%22none%22/%3E%20%3C%21--%20Stars%20--%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%20%3Ccircle%20cx%3D%2280%22%20cy%3D%22120%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%2260%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22140%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22560%22%20cy%3D%2280%22%20r%3D%222.2%22/%3E%3Ccircle%20cx%3D%22710%22%20cy%3D%22110%22%20r%3D%221.8%22/%3E%20%3Ccircle%20cx%3D%22880%22%20cy%3D%2250%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%221020%22%20cy%3D%22130%22%20r%3D%221.4%22/%3E%3Ccircle%20cx%3D%221140%22%20cy%3D%2270%22%20r%3D%222.4%22/%3E%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22240%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22300%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22220%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22280%22%20r%3D%221.6%22/%3E%20%3C/g%3E%20%3C%21--%20Observatory%20Dome%20Silhouette%20atop%20AB1/CDH%20--%3E%20%3Cpath%20d%3D%22M%200%20700%20L%200%20540%20L%20460%20540%20L%20460%20480%20A%20140%20140%200%200%201%20740%20480%20L%20740%20540%20L%201200%20540%20L%201200%20700%20Z%22%20fill%3D%22%2301060e%22/%3E%20%3C%21--%20Dome%20slit%20open%20--%3E%20%3Cpath%20d%3D%22M%20590%20342%20L%20610%20342%20L%20610%20480%20L%20590%20480%20Z%22%20fill%3D%22%2300e5ff%22%20opacity%3D%220.3%22/%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300e5ff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3EIISER%20BHOPAL%20CAMPUS%20OBSERVATORY%20FACILITY%20%26bull%3B%20DOME%3C/text%3E%20%3C/svg%3E"
+                alt="Campus Observatory Dome Under Night Sky">
+              <div class="home-carousel-overlay">
+                <span class="home-slide-tag">Observatory Facility &bull; Above
+                  CDH</span>
+                <h3 class="home-slide-title">Campus Observatory Staging Under Milky Way</h3>
+                <p class="home-slide-desc">
+                  Observational staging and telescope deployments at IISER Bhopal under pristine night skies.
+                </p>
               </div>
             </div>
 
-            <div class="profile-box" data-category="alumni">
-              <div class="profile-img-wrap">
-                <img src="images/Group/pics/Chirag Adwani.jpg" alt="Chirag Adwani" loading="lazy">
-                <span class="member-role-badge">Alumnus</span>
-              </div>
-              <h3 class="mem_name">Chirag Adwani</h3>
-              <h4 class="mem_batch">Alumnus (BS-MS 2018)</h4>
-              <div class="mem_detail">PhD (AMSC) at University of Maryland,College Park | IAS SRFP fellow '21 | MITACS
-                Globalink research intern '22</div>
-              <div class="mem_about">I am an Applied Math, Statistics, and Scientific Computation (AMSC) doctoral
-                student at the University of Maryland, College Park. My primary research interest is studying physical
-                models through numerical methods. Currently, I am working under Prof. James A. Yorke on a project
-                involving the makings of descriptive (mathematical) graphs of dynamical systems. My master’s thesis
-                focused on finding stationary solutions to the fractional nonlinear Schrödinger equation. From 2019 to
-                2021, I was a core team member of IBAC, and I served as an advisor to the club during 2021-22. After
-                joining IISER Bhopal and becoming involved with IBAC, amateur astronomy became one of my favourite
-                hobbies. I especially enjoy discussing the Alcor-Mizar system.</div>
-              <div class="mem-social">
-                <a href="mailto:chirag.adwani1@gmail.com" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Email Chirag Adwani"><i class="fa-solid fa-envelope"></i></a><a
-                  href="https://www.linkedin.com/in/chiragadwani1/" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Chirag Adwani on LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a
-                  href="https://www.instagram.com/divide_by_zero_/" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Chirag Adwani on Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <!-- Slide 3 -->
+            <div class="home-carousel-slide" data-index="2">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22spaceDeep%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2280%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23080c14%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23010307%22/%3E%3C/radialGradient%3E%20%3CradialGradient%20id%3D%22lunarSurface%22%20cx%3D%2235%25%22%20cy%3D%2235%25%22%20r%3D%2265%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f0f3f8%22/%3E%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%239aa5b5%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234a5360%22/%3E%3C/radialGradient%3E%20%3CradialGradient%20id%3D%22lunarShadow%22%20cx%3D%2280%25%22%20cy%3D%2275%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22rgba%285%2C%207%2C%2012%2C%200.95%29%22/%3E%3Cstop%20offset%3D%2270%25%22%20stop-color%3D%22rgba%2810%2C%2015%2C%2025%2C%200.4%29%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22transparent%22/%3E%3C/radialGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23spaceDeep%29%22/%3E%20%3Cg%20fill%3D%22%23ffffff%22%20opacity%3D%220.6%22%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%2280%22%20r%3D%221%22/%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22190%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%221080%22%20cy%3D%22300%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22550%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%221040%22%20cy%3D%22590%22%20r%3D%221.6%22/%3E%20%3C/g%3E%20%3C%21--%20Moon%20Body%20--%3E%20%3Ccircle%20cx%3D%22600%22%20cy%3D%22350%22%20r%3D%22220%22%20fill%3D%22url%28%23lunarSurface%29%22/%3E%20%3Ccircle%20cx%3D%22600%22%20cy%3D%22350%22%20r%3D%22220%22%20fill%3D%22url%28%23lunarShadow%29%22/%3E%20%3C%21--%20Craters%20--%3E%20%3Cellipse%20cx%3D%22520%22%20cy%3D%22300%22%20rx%3D%2235%22%20ry%3D%2230%22%20fill%3D%22%23758296%22%20opacity%3D%220.65%22/%3E%20%3Cellipse%20cx%3D%22580%22%20cy%3D%22400%22%20rx%3D%2245%22%20ry%3D%2238%22%20fill%3D%22%23606c80%22%20opacity%3D%220.7%22/%3E%20%3Cellipse%20cx%3D%22660%22%20cy%3D%22280%22%20rx%3D%2225%22%20ry%3D%2222%22%20fill%3D%22%23505b6e%22%20opacity%3D%220.65%22/%3E%20%3Cellipse%20cx%3D%22480%22%20cy%3D%22420%22%20rx%3D%2228%22%20ry%3D%2224%22%20fill%3D%22%236b778c%22%20opacity%3D%220.6%22/%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300e5ff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3ELUNAR%20TOPOGRAPHY%20%26bull%3B%206%26quot%3B%20DOBSONIAN%20%27DOBBY%27%3C/text%3E%20%3C/svg%3E"
+                alt="Lunar Craters High-Resolution">
+              <div class="home-carousel-overlay">
+                <span class="home-slide-tag">The Moon &bull; 6" Dobsonian
+                  'Dobby'</span>
+                <h3 class="home-slide-title">Lunar Topography & Impact Craters</h3>
+                <p class="home-slide-desc">
+                  Topographic details along the lunar terminator line, bringing Tycho, Copernicus, and rugged ridges
+                  into sharp focus.
+                </p>
               </div>
             </div>
 
-            <div class="profile-box" data-category="alumni">
-              <div class="profile-img-wrap">
-                <img src="images/Group/pics/Saksham Chandna.jpeg" alt="Saksham Chandna" loading="lazy">
-                <span class="member-role-badge">Alumnus</span>
-              </div>
-              <h3 class="mem_name">Saksham Chandna</h3>
-              <h4 class="mem_batch">Alumnus (BS-MS 2018)</h4>
-              <div class="mem_detail">Ph.D. Student in Computational Astrophysics and Cosmology at Scuola Normal
-                Superiore di Pisa,Italy</div>
-              <div class="mem_about">Experienced in Machine Learning algorithms and building Convolution Neural Networks
-                for detection and analysis of astronomical images and telescope operation: Dobsonian and Equatorial
-                Mounts.</div>
-              <div class="mem-social">
-                <a href="mailto:csakshamc537@gmail.com" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Email Saksham Chandna"><i class="fa-solid fa-envelope"></i></a><a
-                  href="http://linkedin.com/in/saksham-chandna-24218a205" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Saksham Chandna on LinkedIn"><i
-                    class="fa-brands fa-linkedin"></i></a><a href="https://www.instagram.com/a_weird_exception/"
-                  target="_blank" rel="noopener noreferrer" class="social-icon-btn"
-                  title="Saksham Chandna on Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <!-- Slide 4 -->
+            <div class="home-carousel-slide" data-index="3">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22deepVoid%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230a0a14%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23010105%22/%3E%3C/radialGradient%3E%20%3ClinearGradient%20id%3D%22saturnBody%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e3cb98%22/%3E%3Cstop%20offset%3D%2240%25%22%20stop-color%3D%22%23cbb17b%22/%3E%3Cstop%20offset%3D%2270%25%22%20stop-color%3D%22%23b09562%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238c7344%22/%3E%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23deepVoid%29%22/%3E%20%3Cg%20fill%3D%22%23ffffff%22%20opacity%3D%220.7%22%3E%20%3Ccircle%20cx%3D%22140%22%20cy%3D%22100%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22220%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%2290%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22890%22%20cy%3D%22110%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%221060%22%20cy%3D%22240%22%20r%3D%221.4%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22520%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22980%22%20cy%3D%22540%22%20r%3D%222%22/%3E%20%3C/g%3E%20%3C%21--%20Back%20Rings%20--%3E%20%3Cg%20transform%3D%22translate%28600%2C%20340%29%20rotate%28-18%29%22%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%22340%22%20ry%3D%2260%22%20fill%3D%22none%22%20stroke%3D%22%23d5be8a%22%20stroke-width%3D%2226%22%20opacity%3D%220.75%22/%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%22300%22%20ry%3D%2252%22%20fill%3D%22none%22%20stroke%3D%22%23010105%22%20stroke-width%3D%226%22/%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%22270%22%20ry%3D%2246%22%20fill%3D%22none%22%20stroke%3D%22%23ba9e68%22%20stroke-width%3D%2216%22%20opacity%3D%220.6%22/%3E%20%3C/g%3E%20%3C%21--%20Planet%20Body%20--%3E%20%3Ccircle%20cx%3D%22600%22%20cy%3D%22340%22%20r%3D%22115%22%20fill%3D%22url%28%23saturnBody%29%22/%3E%20%3C%21--%20Front%20Rings%20--%3E%20%3Cg%20transform%3D%22translate%28600%2C%20340%29%20rotate%28-18%29%22%3E%20%3Cpath%20d%3D%22M%20-340%200%20A%20340%2060%200%200%200%20340%200%22%20fill%3D%22none%22%20stroke%3D%22%23d5be8a%22%20stroke-width%3D%2226%22%20opacity%3D%220.9%22/%3E%20%3Cpath%20d%3D%22M%20-300%200%20A%20300%2052%200%200%200%20300%200%22%20fill%3D%22none%22%20stroke%3D%22%23010105%22%20stroke-width%3D%226%22/%3E%20%3Cpath%20d%3D%22M%20-270%200%20A%20270%2046%200%200%200%20270%200%22%20fill%3D%22none%22%20stroke%3D%22%23ba9e68%22%20stroke-width%3D%2216%22%20opacity%3D%220.7%22/%3E%20%3C/g%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300e5ff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3EPLANETARY%20ASTROPHOTOGRAPHY%20%26bull%3B%20CASSINI%20DIVISION%3C/text%3E%20%3C/svg%3E"
+                alt="Saturn Planetary Imaging">
+              <div class="home-carousel-overlay">
+                <span class="home-slide-tag">Planetary &bull; High-Magnification
+                  Stack</span>
+                <h3 class="home-slide-title">Saturn & Its Majestic Ring System</h3>
+                <p class="home-slide-desc">
+                  Planetary view capturing the prominent Cassini Division, shadow contours, and subtle atmospheric cloud
+                  banding.
+                </p>
               </div>
             </div>
 
-            <div class="profile-box" data-category="alumni">
-              <div class="profile-img-wrap">
-                <img src="images/Group/pics/Arihant Tiwari.png" alt="Arihant Tiwari" loading="lazy">
-                <span class="member-role-badge">Alumnus</span>
-              </div>
-              <h3 class="mem_name">Arihant Tiwari</h3>
-              <h4 class="mem_batch">Alumnus (BS-MS 2019)</h4>
-              <div class="mem_detail">Research Student at IIA Bengaluru</div>
-              <div class="mem_about">IBAC Coordinator (19-20),Sci-Co Sec(20-21) My research interests lie in
-                AGNs/Quasars (High Energy Astrophysics),and Primordial Galaxies (Galactic Cosmology) and my work
-                involves computational analysis(aided by ML) to translate data into a theoretical understanding of AGNs.
-              </div>
-              <div class="mem-social">
-                <a href="mailto:arihant19@iiserb.ac.in" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Email Arihant Tiwari"><i class="fa-solid fa-envelope"></i></a><a
-                  href="https://www.instagram.com/_arismos_/" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Arihant Tiwari on Instagram"><i class="fa-brands fa-instagram"></i></a>
-              </div>
-            </div>
-
-            <div class="profile-box" data-category="alumni">
-              <div class="profile-img-wrap">
-                <img src="images/Group/pics/Yuvraj Sharma.jpg" alt="Yuvraj Sharma" loading="lazy">
-                <span class="member-role-badge">Alumnus</span>
-              </div>
-              <h3 class="mem_name">Yuvraj Sharma</h3>
-              <h4 class="mem_batch">Alumnus (BS-MS 2019)</h4>
-              <div class="mem_detail">Visiting Student at ICTS-TIFR, Bengaluru</div>
-              <div class="mem_about">I'm currently a Visiting Student at ICTS-TIFR, Bengaluru and completed my BS-MS
-                with majors in Physics from IISER Bhopal. My research intrests are Waveform Modeling for CBCs and
-                Gravitational Wave analysis with Machine Learning. During my free time, I enjoy the Night sky, Movies
-                and Swimming.</div>
-              <div class="mem-social">
-                <a href="mailto:yuvrajasharma.acads@gmail.com" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Email Yuvraj Sharma"><i class="fa-solid fa-envelope"></i></a><a
-                  href="https://www.linkedin.com/in/yuvraj-sharma-b65196219" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Yuvraj Sharma on LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a
-                  href="https://www.instagram.com/youu_weee?igsh=MTJocTd1OXp4M2s4NA==" target="_blank"
-                  rel="noopener noreferrer" class="social-icon-btn" title="Yuvraj Sharma on Instagram"><i
-                    class="fa-brands fa-instagram"></i></a>
-              </div>
-            </div>
-
-            <div class="profile-box" data-category="alumni">
-              <div class="profile-img-wrap">
-                <img src="images/Group/pics/Gourav Kumawat.png" alt="Gourav Kumawat" loading="lazy">
-                <span class="member-role-badge">Alumnus</span>
-              </div>
-              <h3 class="mem_name">Gourav Kumawat</h3>
-              <h4 class="mem_batch">Alumnus (BS-MS 2019)</h4>
-              <div class="mem_detail">PhD Student at University of Alberta</div>
-              <div class="mem_about">MITACS GRI at the University of Alberta in 2023 and IAS-SRFP at ARIES Nainital in
-                2022, primarily working in stellar astronomy and astrophysics. Served as the coordinator and active
-                participant of the IBAC for five years at IISERB. Passionate about astronomy discussions and stargazing.
-                Feel free to contact me via email.</div>
-              <div class="mem-social">
-                <a href="mailto:kumawat1@ualberta.ca" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
-                  title="Email Gourav Kumawat"><i class="fa-solid fa-envelope"></i></a><a
-                  href="https://in.linkedin.com/in/gourav-kumawat-a40126201" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Gourav Kumawat on LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a
-                  href="https://www.instagram.com/i.m.mrg/" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Gourav Kumawat on Instagram"><i class="fa-brands fa-instagram"></i></a>
-              </div>
-            </div>
-
-            <div class="profile-box" data-category="alumni">
-              <div class="profile-img-wrap">
-                <img src="images/Group/pics/Devang Somvanshi.jpeg" alt="Devang Somvanshi" loading="lazy">
-                <span class="member-role-badge">Alumnus</span>
-              </div>
-              <h3 class="mem_name">Devang Somvanshi</h3>
-              <h4 class="mem_batch">Alumnus (BS-MS 2020)</h4>
-              <div class="mem_detail">Phd student at Astronomical Observatory Institute in Adam Mickiewicz University,
-                Poznań, Poland.</div>
-              <div class="mem_about">My research focuses on understanding evolution of galaxies at high-redshift. I work
-                with Prof. Michał Michałowski, studying the physical properties of submillimetre galaxies using
-                observations from JWST. My research experience includes studying the formation of thick and thin discs
-                in edge-on galaxies using integral field spectroscopy (IFU) data. Alongside academics, I was actively
-                involved with IBAC from 2021 to 2022 as a core team member. I then served as the club’s coordinator
-                during 2022-23, and later continued contributing as an advisor. My interest in astronomy grew during my
-                time at IISER Bhopal through IBAC. Since then, amateur astronomy has remained close to my heart, and I
-                particularly enjoy discussions about nebulae.</div>
-              <div class="mem-social">
-                <a href="mailto:devangsomawanshi11@gmail.com" target="_blank" rel="noopener noreferrer"
-                  class="social-icon-btn" title="Email Devang Somvanshi"><i class="fa-solid fa-envelope"></i></a>
+            <!-- Slide 5 -->
+            <div class="home-carousel-slide" data-index="4">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20700%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22nightSky%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23020512%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23071b38%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230a2c52%22/%3E%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url%28%23nightSky%29%22/%3E%20%3C%21--%20Constellation%20lines%20--%3E%20%3Cg%20stroke%3D%22rgba%280%2C%20229%2C%20255%2C%200.45%29%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%223%2C3%22%20fill%3D%22none%22%3E%20%3Cpolyline%20points%3D%22280%2C140%20340%2C110%20410%2C160%20480%2C130%20520%2C200%22/%3E%20%3Cpolyline%20points%3D%22720%2C100%20800%2C70%20860%2C130%20940%2C90%20990%2C170%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%20%3Ccircle%20cx%3D%22280%22%20cy%3D%22140%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22110%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%22410%22%20cy%3D%22160%22%20r%3D%223.2%22/%3E%3Ccircle%20cx%3D%22480%22%20cy%3D%22130%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22200%22%20r%3D%223%22/%3E%20%3Ccircle%20cx%3D%22720%22%20cy%3D%22100%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%22800%22%20cy%3D%2270%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%22860%22%20cy%3D%22130%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22940%22%20cy%3D%2290%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22990%22%20cy%3D%22170%22%20r%3D%222.5%22/%3E%20%3C%21--%20random%20stars%20--%3E%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2280%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%2260%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%221100%22%20cy%3D%22120%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22300%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%221060%22%20cy%3D%22320%22%20r%3D%221.5%22/%3E%20%3C/g%3E%20%3C%21--%20Hill%20%26%20Telescope%20Observers%20Silhouette%20--%3E%20%3Cpath%20d%3D%22M%200%20700%20Q%20400%20500%20800%20530%20T%201200%20520%20L%201200%20700%20Z%22%20fill%3D%22%2301060e%22/%3E%20%3C%21--%20Telescope%20on%20tripod%20--%3E%20%3Cline%20x1%3D%22560%22%20y1%3D%22560%22%20x2%3D%22590%22%20y2%3D%22460%22%20stroke%3D%22%2300e5ff%22%20stroke-width%3D%224%22/%3E%20%3Cline%20x1%3D%22620%22%20y1%3D%22560%22%20x2%3D%22590%22%20y2%3D%22460%22%20stroke%3D%22%2300e5ff%22%20stroke-width%3D%224%22/%3E%20%3Cline%20x1%3D%22590%22%20y1%3D%22560%22%20x2%3D%22590%22%20y2%3D%22460%22%20stroke%3D%22%2300e5ff%22%20stroke-width%3D%223%22/%3E%20%3Crect%20x%3D%22540%22%20y%3D%22440%22%20width%3D%22100%22%20height%3D%2224%22%20rx%3D%226%22%20transform%3D%22rotate%28-30%20590%20452%29%22%20fill%3D%22%23cceeff%22/%3E%20%3Ctext%20x%3D%22600%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300e5ff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20letter-spacing%3D%223%22%20opacity%3D%220.75%22%3ECAMPUS%20STARGAZING%20COMMUNITY%20%26bull%3B%20CAMPUS%20OBSERVATION%3C/text%3E%20%3C/svg%3E"
+                alt="Campus Stargazing Camp">
+              <div class="home-carousel-overlay">
+                <span class="home-slide-tag">Campus Stargazing &bull; Olympus & Nikon
+                  Optics</span>
+                <h3 class="home-slide-title">Community Sky Observation Nights</h3>
+                <p class="home-slide-desc">
+                  Students and astronomy enthusiasts gathered on the field with telescopes and binoculars for
+                  constellation tracking and planetary observing.
+                </p>
               </div>
             </div>
           </div>
+
+          <!-- Controls -->
+          <button class="home-carousel-arrow home-arrow-prev" id="homePrevBtn" aria-label="Previous Slide">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="home-carousel-arrow home-arrow-next" id="homeNextBtn" aria-label="Next Slide">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+          <!-- Slide Dots -->
+          <div class="home-carousel-dots" id="homeDots">
+            <span class="home-carousel-dot active" onclick="setHomeSlide(0)"></span>
+            <span class="home-carousel-dot" onclick="setHomeSlide(1)"></span>
+            <span class="home-carousel-dot" onclick="setHomeSlide(2)"></span>
+            <span class="home-carousel-dot" onclick="setHomeSlide(3)"></span>
+            <span class="home-carousel-dot" onclick="setHomeSlide(4)"></span>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 15px;">
+          <a href="gallery.html" class="btn-cta btn-cta-primary" style="font-size: 1.05rem; padding: 13px 30px;">
+            Explore Dedicated Gallery & High-Res Showcase 
+          </a>
         </div>
       </div>
     </div>
@@ -3386,12 +3204,12 @@
       <div class="footer-col">
         <div class="footer-heading">Quick Links</div>
         <ul class="footer-links-list">
-          <li><a href="#top"><i class="fa-solid fa-angle-right"></i> Home</a></li>
-          <li><a href="#about"><i class="fa-solid fa-angle-right"></i> About Us</a></li>
-          <li><a href="#gallery"><i class="fa-solid fa-angle-right"></i> Astrophotography</a></li>
-          <li><a href="resources.html"><i class="fa-solid fa-angle-right"></i> Resources Hub</a></li>
-          <li><a href="#events"><i class="fa-solid fa-angle-right"></i> Events & Observations</a></li>
-          <li><a href="#team"><i class="fa-solid fa-angle-right"></i> Core Committee</a></li>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="resources.html">Resources Hub</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#team">Core Committee</a></li>
         </ul>
       </div>
 
@@ -3528,36 +3346,55 @@
       }
     }
 
-    // Team Filtering
-    const filterBtns = document.querySelectorAll('.team-filter-btn');
-    const teamGroups = document.querySelectorAll('.team-subgroup');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-
-        teamGroups.forEach(group => {
-          const groupCat = group.getAttribute('data-category-group');
-
-          if (filter === 'all') {
-            group.style.display = 'block';
-          } else if (filter === 'alumni-founder') {
-            // Show Founder and Alumni
-            if (['founder', 'alumni'].includes(groupCat)) {
-              group.style.display = 'block';
-            } else {
-              group.style.display = 'none';
-            }
-          } else if (groupCat === filter) {
-            group.style.display = 'block';
-          } else {
-            group.style.display = 'none';
-          }
-        });
+    // One-row member strips: arrows, swipe/trackpad (native scrolling) and mouse drag
+    document.querySelectorAll('[data-team-row]').forEach((row) => {
+      const track = row.querySelector('.team-row-track');
+      const prev = row.querySelector('.team-row-prev');
+      const next = row.querySelector('.team-row-next');
+      const step = () => {
+        const card = track.querySelector('.profile-box');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const per = card ? card.offsetWidth + gap : 300;
+        return Math.max(per, Math.floor(track.clientWidth / per) * per);
+      };
+      const update = () => {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      };
+      prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { track.scrollBy({ left: step(), behavior: 'smooth' }); e.preventDefault(); }
+        if (e.key === 'ArrowLeft') { track.scrollBy({ left: -step(), behavior: 'smooth' }); e.preventDefault(); }
       });
+
+      // Drag to scroll with a mouse (touch and trackpads already scroll natively)
+      let startX = 0, startLeft = 0, dragging = false, moved = false;
+      track.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        dragging = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+        if (moved) track.scrollLeft = startLeft - dx;
+      });
+      window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        if (moved) {
+          track.classList.remove('is-dragging');
+          // settle on the nearest card
+          const per = step() / Math.max(1, Math.round(step() / ((track.querySelector('.profile-box') || {}).offsetWidth || 300)));
+          track.scrollTo({ left: Math.round(track.scrollLeft / per) * per, behavior: 'smooth' });
+        }
+      });
+      // a drag must not trigger the links inside the cards
+      track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+      update();
     });
 
     // Events Filtering & View Switching Logic
