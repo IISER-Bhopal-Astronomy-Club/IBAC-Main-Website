@@ -1,12 +1,10 @@
 /**
- * IBAC Cosmic Background & Skyroot-Inspired Mission Engine
- * Features:
- * - Authentic Morgan-Keenan spectral classification (HR Diagram) starfield on pitch-black space canvas
- * - Real deep-space galaxy plane with gentle parallax
- * - Earth Surface Photographic Horizon Header
- * - Moon Surface Photographic Touchdown Footer
- * - Skyroot-Inspired Aerospace Scrollbar: Modular rocket that jettisons strap-on boosters,
- *   core stage, and deploys lunar rover at the Moon footer. Zero altitude numbers.
+ * IBAC night sky & Earth → Moon flight
+ * - A still star field, as a camera in space would record it: no twinkling,
+ *   no shooting stars, stars fixed relative to one another
+ * - The Earth (NASA Blue Marble) hangs above the top of the page; the rocket departs from its limb
+ * - The Moon photo is the footer ground, where the lunar module lands and the rover drives out
+ * - Skyroot-style scrollbar: a scroll-scrubbed rocket that sheds its stages on the way
  */
 
 (function () {
@@ -15,53 +13,46 @@
   if (window.__IBAC_COSMIC_INITIALIZED__) return;
   window.__IBAC_COSMIC_INITIALIZED__ = true;
 
-  // Configuration
-  const CONFIG = {
-    starDensityDivisor: 2800, // Realistic stellar density
-    minStars: 300,
-    maxStars: 600,
-    blinkingRatio: 0.3,
-    meteorMinInterval: 4000,
-    meteorMaxInterval: 8000,
-    galaxies: [
-      { id: 'spiral', class: 'galaxy-spiral', src: 'images/galaxies/galaxy1.jpg', alt: 'Whirlpool Spiral Galaxy' },
-      { id: 'sombrero', class: 'galaxy-sombrero', src: 'images/galaxies/galaxy2.jpg', alt: 'Sombrero Galaxy' },
-      { id: 'andromeda', class: 'galaxy-andromeda', src: 'images/galaxies/galaxy3.jpg', alt: 'Andromeda Galaxy' },
-      { id: 'ring', class: 'galaxy-ring', src: 'images/galaxies/galaxy4.jpg', alt: 'Starburst Ring Galaxy' }
-    ]
+  // Star field: how a camera exposed for a sunlit spacecraft sees the sky —
+  // mostly faint points, a few bright ones, gentle colour temperature, a faint Milky Way
+  const SKY = {
+    pxPerStar: 2300,       // one star per this many CSS px² of viewport
+    maxStars: 900,
+    bandShare: 0.45,       // extra faint stars crowded along the Milky Way
+    drift: 0.05,           // the sky drifts this many px per px scrolled (the camera travelling)
+    seed: 1969
   };
 
-  // Astronomical Spectral Classes (HR Diagram Morgan-Keenan classification)
-  const HR_STAR_COLORS = [
-    { r: 180, g: 210, b: 255 }, // Class O / B (Blue-White)
-    { r: 245, g: 248, b: 255 }, // Class A (Vega Stark White)
-    { r: 255, g: 250, b: 230 }, // Class F (Yellow-White)
-    { r: 255, g: 235, b: 175 }, // Class G (Solar Gold)
-    { r: 255, g: 190, b: 130 }, // Class K (Arcturus Orange)
-    { r: 255, g: 130, b: 110 }  // Class M (Betelgeuse Red)
+  // Colour temperature of real stars as a camera records them (mostly white)
+  const STAR_TINTS = [
+    [255, 255, 255, 0.52],
+    [214, 224, 255, 0.22],   // hot blue-white
+    [255, 241, 222, 0.18],   // sun-like
+    [255, 214, 178, 0.08]    // cool orange
   ];
+
+  // Earth: an arc of the NASA Suomi-NPP "Blue Marble" disk (images/earth-limb-*.webp),
+  // cut north-up so the limb's lowest point sits at (apexX, apexY). Sizes are in units of
+  // the Earth's radius, so both files share one geometry. Transparent outside the atmosphere.
+  const EARTH = {
+    files: [{ r: 1600, src: 'earth-limb-1600.webp' }, { r: 4000, src: 'earth-limb-4000.webp' }],
+    w: 0.91, h: 0.275, apexX: 0.85, apexY: 0.24
+  };
 
   // DOM Elements
   let universeContainer = null;
-  let galaxyPlane = null;
   let canvas = null;
   let ctx = null;
+  let skyTile = null;
+  let earth = { band: null, img: null, scale: 1, apexY: 0 };
 
-  // Starfield State
+  // State
   let width = window.innerWidth;
   let height = window.innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let stars = [];
-  let shootingStars = [];
-  let nextMeteorTimeout = null;
-  let animFrameId = null;
-  let lastTime = performance.now();
   let scrollY = window.scrollY || 0;
-  let tickingScroll = false;
+  let skyFrame = null;
 
-  // Skyroot Rocket Flight System State
-  let rocketVehicleEl = null;
-  let flightCorridorEl = null;
 
   /**
    * 1. DOM INITIALIZATION
@@ -75,28 +66,6 @@
       document.body.prepend(universeContainer);
     }
 
-    // Galaxy Plane
-    galaxyPlane = universeContainer.querySelector('.galaxy-plane');
-    if (!galaxyPlane) {
-      galaxyPlane = document.createElement('div');
-      galaxyPlane.className = 'galaxy-plane';
-      galaxyPlane.id = 'galaxyPlane';
-
-      CONFIG.galaxies.forEach(galaxy => {
-        const galEl = document.createElement('div');
-        galEl.className = `cosmic-galaxy ${galaxy.class}`;
-        galEl.setAttribute('data-galaxy', galaxy.id);
-        const img = document.createElement('img');
-        img.src = galaxy.src;
-        img.alt = galaxy.alt;
-        img.loading = 'eager';
-        galEl.appendChild(img);
-        galaxyPlane.appendChild(galEl);
-      });
-
-      universeContainer.appendChild(galaxyPlane);
-    }
-
     // Canvas
     canvas = document.getElementById('cosmicCanvas');
     if (!canvas) {
@@ -106,520 +75,480 @@
     }
     ctx = canvas.getContext('2d');
 
-    setupEarthNavbar();
-    setupMoonFooter();
+    setupEarthBackdrop();
     setupSkyrootRocketScrollbar();
   }
 
   /**
-   * 2. EARTH HORIZON ON NAVBAR
+   * 2. EARTH ABOVE THE PAGE
+   * The Earth photo sits behind the header and the top of the first section,
+   * turned so the planet hangs overhead. Its limb meets the right edge of the
+   * screen exactly where the rocket starts, and it recedes as you scroll.
    */
-  function setupEarthNavbar() {
+  function setupEarthBackdrop() {
+    if (document.querySelector('.earth-backdrop')) return;
+    const band = document.createElement('div');
+    band.className = 'earth-backdrop';
+    band.setAttribute('aria-hidden', 'true');
+    band.innerHTML = `<img class="earth-backdrop-img" alt="" draggable="false" decoding="async">`;
+    document.body.prepend(band);
+    earth.band = band;
+    earth.img = band.querySelector('img');
+    layoutEarth();
+  }
+
+  function layoutEarth() {
+    if (!earth.band) return;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
     const header = document.querySelector('.site-header');
-    if (!header) return;
+    const headerBottom = header ? header.getBoundingClientRect().bottom + (window.scrollY || 0) : 0;
+    const mobile = vw < 900;
+    const R = Math.max(880, vw * 1.26);                      // Earth's radius on screen, px
+    const apexY = Math.round(headerBottom + (mobile ? 96 : 150));
+    earth.scale = R;
+    earth.apexY = apexY;
+    // Smallest file that is still sharp at this size and pixel density
+    const need = R * Math.min(window.devicePixelRatio || 1, 3);
+    const file = EARTH.files.find((f) => f.r >= need * 0.9) || EARTH.files[EARTH.files.length - 1];
+    const src = SITE_IMG + file.src;
+    if (earth.img.dataset.src !== src) { earth.img.dataset.src = src; earth.img.src = src; }
+    // The limb's lowest point sits on the right edge, where the rocket rides
+    earth.img.style.width = `${(EARTH.w * R).toFixed(1)}px`;
+    earth.img.style.height = `${(EARTH.h * R).toFixed(1)}px`;
+    earth.img.style.left = `${(vw - EARTH.apexX * R).toFixed(1)}px`;
+    earth.img.style.top = `${(apexY - EARTH.apexY * R).toFixed(1)}px`;
+    earth.img.style.transformOrigin = `${(EARTH.apexX * R).toFixed(1)}px ${(EARTH.apexY * R).toFixed(1)}px`;
+    // room below the limb for its glow, plus the parallax drift before the Earth leaves the screen
+    earth.band.style.height = `${Math.round(apexY * 1.45 + 0.04 * R + 40)}px`;
+    updateEarth();
+  }
 
-    if (!header.querySelector('.earth-horizon-layer')) {
-      const horizonLayer = document.createElement('div');
-      horizonLayer.className = 'earth-horizon-layer';
-      header.appendChild(horizonLayer);
-    }
-
-    const brandLogo = header.querySelector('.brand-logo');
-    if (brandLogo && !header.querySelector('.earth-spaceport-badge')) {
-      const spaceportBadge = document.createElement('div');
-      spaceportBadge.className = 'earth-spaceport-badge';
-      spaceportBadge.innerHTML = `<span class="earth-beacon"></span> Earth Station &bull; Pad 39A`;
-      brandLogo.after(spaceportBadge);
-    }
+  /** As the rocket climbs away, the Earth falls behind more slowly than the page and shrinks a little. */
+  function updateEarth() {
+    if (!earth.img) return;
+    const t = Math.min(1, scrollY / Math.max(1, earth.apexY * 2.5));
+    earth.img.style.transform = `translate3d(0, ${(scrollY * 0.3).toFixed(1)}px, 0) scale(${(1 - 0.1 * t).toFixed(4)})`;
   }
 
   /**
-   * 3. MOON HORIZON ON FOOTER (NO ALTITUDE TEXT)
+   * 4. SKYROOT-STYLE EARTH → MOON SCROLLBAR — REAL PHOTOGRAPHY
+   *
+   * Like skyroot.in, the story is told with real imagery and scroll-scrubbed
+   * motion (every state is a pure function of scroll progress, so scrolling
+   * back up reassembles the vehicle). All photos are public-domain NASA images
+   * (see images/flight/CREDITS.txt):
+   *   - Saturn V (Apollo 11 launch), sliced at its real stage joints, nose
+   *     pointing toward the Moon, trailing its real F-1 exhaust plume
+   *   - Apollo 11 Lunar Module "Eagle" — emerges from the adapter and lands
+   *   - Apollo 17 Lunar Roving Vehicle — drives out onto the footer's surface
+   * The rocket leaves from the limb of the Earth photo at the top of the page
+   * and the lunar module lands on the ground of the Moon photo in the footer.
+   * The vehicle rides the right edge with only its left half in view.
+   * No track line, no altitude numbers.
    */
-  function setupMoonFooter() {
-    const footer = document.querySelector('.footer');
-    if (!footer) return;
+  const FLIGHT = {
+    ignition:   [0.000, 0.020],
+    lesJett:    [0.100, 0.170],
+    s1Sep:      [0.200, 0.290],
+    s2Burn:     [0.215, 0.420],
+    s2Sep:      [0.420, 0.510],
+    s3Burn:     [0.440, 0.600],
+    slaOpen:    [0.620, 0.700],
+    csmAway:    [0.630, 0.720],
+    s3Away:     [0.660, 0.760],
+    lmReveal:   [0.640, 0.740],
+    descent:    [0.780, 0.985],
+    braking:    [0.860, 0.985],
+    touchdown:   0.985
+  };
 
-    const innerFooter = footer.querySelector('.inner-footer');
-    if (innerFooter && !footer.querySelector('.lunar-landing-site')) {
-      const landingSite = document.createElement('div');
-      landingSite.className = 'lunar-landing-site';
-      landingSite.id = 'lunarLandingSite';
-      landingSite.innerHTML = `
-        <div class="lunar-site-meta">
-          <span class="lunar-touchdown-badge">
-            <i class="fa-solid fa-flag"></i> Tranquility Base &bull; Touchdown Site
-          </span>
-          <span style="color: #94a3b8; font-size: 0.82rem; font-family: 'Space Grotesk', sans-serif;">
-            <i class="fa-solid fa-satellite-dish" style="color: #fbbf24;"></i> Telemetry: Touchdown Confirmed
-          </span>
-        </div>
-        <div class="lunar-rover-unit">
-          <div class="rover-svg-wrap">
-            <svg viewBox="0 0 100 60" width="100%" height="100%">
-              <rect x="20" y="24" width="55" height="14" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
-              <circle cx="28" cy="12" r="9" fill="none" stroke="#fbbf24" stroke-width="2" />
-              <line x1="28" y1="12" x2="35" y2="24" stroke="#fbbf24" stroke-width="1.8" />
-              <rect x="52" y="10" width="22" height="7" rx="1.5" fill="#ca8a04" stroke="#fef08a" stroke-width="0.8" />
-              <line x1="62" y1="17" x2="62" y2="24" stroke="#94a3b8" stroke-width="1.8" />
-              <rect x="36" y="16" width="12" height="8" rx="2" fill="#334155" />
-              <circle cx="25" cy="42" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-              <circle cx="25" cy="42" r="4" fill="#64748b" />
-              <circle cx="70" cy="42" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-              <circle cx="70" cy="42" r="4" fill="#64748b" />
-              <line x1="25" y1="36" x2="30" y2="28" stroke="#cbd5e1" stroke-width="2" />
-              <line x1="70" y1="36" x2="65" y2="28" stroke="#cbd5e1" stroke-width="2" />
-            </svg>
-          </div>
-          <div class="rover-caption">
-            <strong>Autonomous Surface Explorer</strong>
-            Active on Lunar Regolith
-          </div>
-        </div>
-      `;
-      innerFooter.before(landingSite);
-    }
+  // Stage joints in the Saturn V photo, as fractions of the stack height (nose = 0)
+  const STACK = { les: [0, 35], csm: [35, 60], sla: [60, 87], s3: [87, 131], s2: [131, 212], s1: [212, 420], total: 420, aspect: 77 / 420 };
+
+  const prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const flight = {
+    corridor: null, track: null, vehicle: null, stack: null, lm: null, ground: null,
+    parts: {},
+    target: 0, shown: 0, raf: null, lastFrame: 0,
+    dragging: false, grabOffset: 0, landed: null
+  };
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const ramp = (p, range) => clamp01((p - range[0]) / (range[1] - range[0]));
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Resolve images/ relative to this script, so it works from any page depth
+  const SITE_IMG = (() => {
+    const src = document.currentScript && document.currentScript.src;
+    return src ? new URL('images/', src).href : 'images/';
+  })();
+  const FLIGHT_IMG = SITE_IMG + 'flight/';
+
+  function maxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   }
 
-  /**
-   * 4. SKYROOT-INSPIRED MINIMALIST SCROLLBAR (ROCKET TO ROVER)
-   * - Slender vertical hairline rail
-   * - Vector rocket thumb that drops stages as user scrolls down
-   * - Converts into Lunar Rover at the Moon footer
-   * - ZERO ALTITUDE NUMBERS
-   */
+  function scrollProgress() {
+    const max = maxScroll();
+    return max > 0 ? clamp01((window.scrollY || window.pageYOffset || 0) / max) : 0;
+  }
+
+  function scrollToProgress(p, smooth) {
+    window.scrollTo({ top: clamp01(p) * maxScroll(), behavior: smooth ? 'smooth' : 'instant' });
+  }
+
+  function stagePiece(key, file) {
+    const [a, b] = STACK[key];
+    return `<img class="fv-piece fv-${key}" id="fv-${key}" src="${FLIGHT_IMG}${file}" alt="" draggable="false"
+      style="top:${(a / STACK.total * 100).toFixed(3)}%;height:${((b - a) / STACK.total * 100).toFixed(3)}%">`;
+  }
+
   function setupSkyrootRocketScrollbar() {
-    flightCorridorEl = document.getElementById('rocketFlightCorridor');
-    if (flightCorridorEl) return;
+    if (document.getElementById('flightCorridor')) return;
 
-    flightCorridorEl = document.createElement('div');
-    flightCorridorEl.className = 'rocket-flight-corridor';
-    flightCorridorEl.id = 'rocketFlightCorridor';
+    const slaTop = (STACK.sla[0] / STACK.total * 100).toFixed(3);
+    const slaH = ((STACK.sla[1] - STACK.sla[0]) / STACK.total * 100).toFixed(3);
 
-    flightCorridorEl.innerHTML = `
-      <!-- Top Earth Waypoint Node -->
-      <div class="corridor-node-earth" id="corridorEarth" title="Earth - Click to return to top"></div>
-
-      <!-- Slender Hairline Trajectory Track -->
-      <div class="flight-trajectory-line" id="flightTrajectoryLine" title="Flight Trajectory (Click to navigate)"></div>
-
-      <!-- Bottom Moon Waypoint Node -->
-      <div class="corridor-node-moon" id="corridorMoon" title="Moon - Click to land at Tranquility Base"></div>
-
-      <!-- Flying Rocket Vehicle (Scroll Thumb) -->
-      <div class="flying-rocket-vehicle" id="flyingRocket">
-        <svg class="rocket-svg" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="rocketBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#cbd5e1" />
-              <stop offset="50%" stop-color="#ffffff" />
-              <stop offset="100%" stop-color="#94a3b8" />
-            </linearGradient>
-            <linearGradient id="rocketBoosterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#94a3b8" />
-              <stop offset="50%" stop-color="#f1f5f9" />
-              <stop offset="100%" stop-color="#64748b" />
-            </linearGradient>
-            <linearGradient id="goldMliGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fef08a" />
-              <stop offset="50%" stop-color="#eab308" />
-              <stop offset="100%" stop-color="#ca8a04" />
-            </linearGradient>
-            <linearGradient id="rocketFlameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="25%" stop-color="#fde047" />
-              <stop offset="65%" stop-color="#f97316" />
-              <stop offset="100%" stop-color="rgba(239, 68, 68, 0)" />
-            </linearGradient>
-          </defs>
-
-          <!-- 1. SOLID ROCKET BOOSTERS (SRBs) - Jettison at ~18% scroll -->
-          <g class="stage-srb stage-srb-left" id="stageSrbLeft">
-            <path d="M 23 48 Q 26 34 29 48 L 29 106 L 23 106 Z" fill="url(#rocketBoosterGrad)" stroke="#1e293b" stroke-width="1" />
-            <polygon points="21,106 31,106 28,112 24,112" fill="#0f172a" />
-            <polygon class="rocket-flame booster-flame" points="23,112 29,112 26,128" fill="url(#rocketFlameGrad)" />
-          </g>
-
-          <g class="stage-srb stage-srb-right" id="stageSrbRight">
-            <path d="M 71 48 Q 74 34 77 48 L 77 106 L 71 106 Z" fill="url(#rocketBoosterGrad)" stroke="#1e293b" stroke-width="1" />
-            <polygon points="69,106 79,106 76,112 72,112" fill="#0f172a" />
-            <polygon class="rocket-flame booster-flame" points="71,112 77,112 74,128" fill="url(#rocketFlameGrad)" />
-          </g>
-
-          <!-- 2. MAIN CORE STAGE 1 - Decouples at ~48% scroll -->
-          <g class="stage-core" id="stageCore">
-            <rect x="33" y="48" width="34" height="64" rx="2" fill="url(#rocketBodyGrad)" stroke="#1e293b" stroke-width="1.2" />
-            <line x1="33" y1="70" x2="67" y2="70" stroke="#64748b" stroke-width="1" />
-            <line x1="33" y1="92" x2="67" y2="92" stroke="#64748b" stroke-width="1" />
-            <!-- Clean ISRO/Mission Tricolor -->
-            <rect x="44" y="74" width="12" height="2" fill="#f97316" />
-            <rect x="44" y="76" width="12" height="2" fill="#ffffff" />
-            <rect x="44" y="78" width="12" height="2" fill="#16a34a" />
-            <!-- Core Engine Nozzle -->
-            <polygon points="38,112 62,112 58,118 42,118" fill="#0f172a" />
-            <polygon class="rocket-flame core-flame" id="coreFlame" points="40,118 60,118 50,144" fill="url(#rocketFlameGrad)" />
-          </g>
-
-          <!-- 3. SERVICE / ORBITAL MODULE - Decouples at ~75% scroll -->
-          <g class="stage-service" id="stageService">
-            <rect x="37" y="34" width="26" height="15" rx="1.5" fill="#334155" stroke="#0f172a" stroke-width="1" />
-            <!-- Solar Array Panels -->
-            <rect x="14" y="38" width="22" height="6" rx="1" fill="#0284c7" stroke="#38bdf8" stroke-width="0.8" />
-            <rect x="64" y="38" width="22" height="6" rx="1" fill="#0284c7" stroke="#38bdf8" stroke-width="0.8" />
-          </g>
-
-          <!-- 4. LUNAR LANDER MODULE (Payload) -->
-          <g class="stage-lander" id="stageLander">
-            <!-- Command Module Nose Cone -->
-            <path d="M 50 12 L 62 34 L 38 34 Z" fill="url(#rocketBodyGrad)" stroke="#1e293b" stroke-width="1.2" />
-            <!-- Gold MLI Thermal Foil Descent Stage -->
-            <rect x="40" y="28" width="20" height="9" rx="1.5" fill="url(#goldMliGrad)" stroke="#a16207" stroke-width="0.8" />
-            <!-- Spider Landing Gear Legs -->
-            <g id="landerSpiderLegs">
-              <line x1="40" y1="36" x2="30" y2="46" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
-              <line x1="60" y1="36" x2="70" y2="46" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
-              <circle cx="30" cy="46" r="2" fill="#64748b" />
-              <circle cx="70" cy="46" r="2" fill="#64748b" />
-            </g>
-          </g>
-
-          <!-- 5. LUNAR ROVER (Revealed & Active at Moon Footer) -->
-          <g class="stage-rover" id="stageRover" style="opacity: 0; display: none;">
-            <rect x="25" y="26" width="50" height="12" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.2" />
-            <!-- Rover Antenna Mast -->
-            <line x1="34" y1="14" x2="34" y2="26" stroke="#94a3b8" stroke-width="1.5" />
-            <circle cx="34" cy="14" r="3" fill="#fbbf24" />
-            <!-- Rover Solar Panel -->
-            <rect x="52" y="16" width="18" height="6" rx="1" fill="#ca8a04" stroke="#fef08a" stroke-width="0.6" />
-            <!-- Rover Wheels -->
-            <circle cx="32" cy="40" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8" />
-            <circle cx="68" cy="40" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8" />
-          </g>
-        </svg>
+    const corridor = document.createElement('div');
+    corridor.className = 'flight-corridor';
+    corridor.id = 'flightCorridor';
+    corridor.setAttribute('aria-hidden', 'true');
+    corridor.innerHTML = `
+      <div class="flight-track">
+        <div class="flight-vehicle">
+          <div class="fv-stack">
+            <img class="fv-plume fv-plume--f1" id="fv-plume" src="${FLIGHT_IMG}plume-f1.webp" alt="" draggable="false">
+            <span class="fv-glow" id="fv-glow"></span>
+            ${stagePiece('s1', 'saturn-s1.webp')}
+            ${stagePiece('s2', 'saturn-s2.webp')}
+            ${stagePiece('s3', 'saturn-s3.webp')}
+            <img class="fv-piece fv-sla fv-sla-left" id="fv-slaL" src="${FLIGHT_IMG}saturn-sla-left.webp" alt="" draggable="false" style="top:${slaTop}%;height:${slaH}%">
+            <img class="fv-piece fv-sla fv-sla-right" id="fv-slaR" src="${FLIGHT_IMG}saturn-sla-right.webp" alt="" draggable="false" style="top:${slaTop}%;height:${slaH}%">
+            ${stagePiece('csm', 'saturn-csm.webp')}
+            ${stagePiece('les', 'saturn-les.webp')}
+          </div>
+          <div class="fv-lm" id="fv-lm">
+            <img src="${FLIGHT_IMG}lunar-module.webp" alt="" draggable="false">
+            <span class="fv-lm-glow" id="fv-lm-glow"></span>
+          </div>
+        </div>
+      </div>
+      <div class="flight-ground">
+        <span class="flight-shadow" id="fv-shadow"></span>
+        <span class="flight-dust"></span>
+        <span class="flight-rover"><img src="${FLIGHT_IMG}lunar-rover.webp" alt="" draggable="false"></span>
       </div>
     `;
+    document.body.appendChild(corridor);
+    document.documentElement.classList.add('has-flight-scrollbar');
 
-    document.body.appendChild(flightCorridorEl);
-    rocketVehicleEl = document.getElementById('flyingRocket');
+    flight.corridor = corridor;
+    flight.track = corridor.querySelector('.flight-track');
+    flight.vehicle = corridor.querySelector('.flight-vehicle');
+    flight.stack = corridor.querySelector('.fv-stack');
+    flight.lm = corridor.querySelector('#fv-lm');
+    flight.ground = corridor.querySelector('.flight-ground');
+    ['les', 'csm', 'slaL', 'slaR', 's3', 's2', 's1', 'plume', 'glow', 'lm-glow', 'shadow'].forEach((k) => {
+      flight.parts[k] = corridor.querySelector('#fv-' + k);
+    });
 
-    // Smooth navigation click on top Earth waypoint
-    const earthNode = document.getElementById('corridorEarth');
-    if (earthNode) {
-      earthNode.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+    // Drag the vehicle like a scrollbar thumb (mouse, pen and touch)
+    flight.vehicle.addEventListener('pointerdown', (e) => {
+      flight.dragging = true;
+      flight.grabOffset = e.clientY - flight.vehicle.getBoundingClientRect().top;
+      flight.vehicle.setPointerCapture(e.pointerId);
+      flight.corridor.classList.add('is-dragging');
+      e.preventDefault();
+    });
+    flight.vehicle.addEventListener('pointermove', (e) => {
+      if (!flight.dragging) return;
+      const rect = flight.track.getBoundingClientRect();
+      const travel = Math.max(1, rect.height - flight.vehicle.offsetHeight);
+      scrollToProgress((e.clientY - rect.top - flight.grabOffset) / travel, false);
+    });
+    const endDrag = () => {
+      flight.dragging = false;
+      flight.corridor.classList.remove('is-dragging');
+    };
+    flight.vehicle.addEventListener('pointerup', endDrag);
+    flight.vehicle.addEventListener('pointercancel', endDrag);
+
+    layoutFlight();
+    flight.shown = flight.target = scrollProgress();
+    renderFlight(flight.shown);
+
+    if ('ResizeObserver' in window) {
+      let pending = null;
+      new ResizeObserver(() => {
+        clearTimeout(pending);
+        pending = setTimeout(layoutFlight, 120);
+      }).observe(document.body);
     }
+    window.addEventListener('load', () => { layoutEarth(); layoutFlight(); });
+  }
 
-    // Smooth navigation click on bottom Moon waypoint
-    const moonNode = document.getElementById('corridorMoon');
-    if (moonNode) {
-      moonNode.addEventListener('click', () => {
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-      });
+  /** The corridor starts just under the Earth's limb: that is where the rocket departs. */
+  function layoutFlight() {
+    if (!flight.corridor) return;
+    let top = earth.apexY;
+    if (!top) {
+      const header = document.querySelector('.site-header');
+      top = header ? header.offsetHeight : 0;
     }
+    flight.corridor.style.top = `${top + 4}px`;
+    flight.corridor.classList.toggle('is-idle', maxScroll() < window.innerHeight * 0.25);
+    requestFlightFrame(true);
+  }
 
-    // Click anywhere on trajectory track line to scrub position
-    const trackLine = document.getElementById('flightTrajectoryLine');
-    if (trackLine) {
-      trackLine.addEventListener('click', (e) => {
-        const rect = trackLine.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        window.scrollTo({ top: ratio * maxScroll, behavior: 'smooth' });
-      });
-    }
-
-    // Drag rocket thumb
-    let isDraggingRocket = false;
-    if (rocketVehicleEl) {
-      rocketVehicleEl.addEventListener('mousedown', (e) => {
-        isDraggingRocket = true;
-        e.preventDefault();
-      });
-      window.addEventListener('mouseup', () => { isDraggingRocket = false; });
-      window.addEventListener('mousemove', (e) => {
-        if (!isDraggingRocket) return;
-        const corridorRect = flightCorridorEl.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientY - corridorRect.top) / corridorRect.height));
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        window.scrollTo({ top: ratio * maxScroll });
-      });
-    }
-
-    updateRocketPosition();
+  function setPiece(el, x, y, rot, opacity) {
+    if (!el) return;
+    el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+    el.style.opacity = opacity.toFixed(3);
+    el.style.visibility = opacity <= 0.001 ? 'hidden' : 'visible';
   }
 
   /**
-   * 5. UPDATE ROCKET POSITION & PROGRESSIVE STAGING (NO ALTITUDE NUMBERS)
+   * Pure function of progress p in [0, 1]. The stack is drawn nose-up and the
+   * whole .fv-stack is rotated 180deg in CSS, so in stack-local coordinates
+   * "+y" points back toward Earth (where spent stages fall away).
    */
-  function updateRocketPosition() {
-    if (!rocketVehicleEl || !flightCorridorEl) return;
+  function renderFlight(p) {
+    const P = flight.parts;
+    const trackH = flight.track.clientHeight;
+    const vehH = flight.vehicle.offsetHeight;
+    const vehW = flight.vehicle.offsetWidth;
+    const travel = Math.max(0, trackH - vehH);
+    const y = p * travel;
+    flight.vehicle.style.transform = `translate3d(-50%, ${y.toFixed(2)}px, 0)`;
 
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
+    const u = vehH / 100; // 1% of the stack height, in px
 
-    const corridorHeight = flightCorridorEl.clientHeight;
-    const rocketY = progress * corridorHeight;
-    rocketVehicleEl.style.top = `${rocketY}px`;
+    // Escape tower: fires forward and off to the side
+    const les = ramp(p, FLIGHT.lesJett);
+    setPiece(P.les, 9 * easeOut(les), -26 * u * easeOut(les), 25 * les, 1 - les);
 
-    const srbLeft = document.getElementById('stageSrbLeft');
-    const srbRight = document.getElementById('stageSrbRight');
-    const stageCore = document.getElementById('stageCore');
-    const stageService = document.getElementById('stageService');
-    const stageLander = document.getElementById('stageLander');
-    const stageRover = document.getElementById('stageRover');
-    const coreFlame = document.getElementById('coreFlame');
-    const boosterFlames = document.querySelectorAll('.booster-flame');
+    // Spent stages tumble back toward Earth and fade
+    const s1 = ramp(p, FLIGHT.s1Sep);
+    setPiece(P.s1, -6 * easeOut(s1), 34 * u * easeOut(s1), -38 * s1, 1 - s1);
+    const s2 = ramp(p, FLIGHT.s2Sep);
+    setPiece(P.s2, 6 * easeOut(s2), 30 * u * easeOut(s2), 34 * s2, 1 - s2);
+    const s3 = ramp(p, FLIGHT.s3Away);
+    setPiece(P.s3, -5 * easeOut(s3), 26 * u * easeOut(s3), -28 * s3, 1 - s3);
 
-    // Staging thresholds:
-    // 0.00 - 0.18: Earth ascent, full rocket configuration
-    // 0.18 - 0.48: Solid rocket boosters decoupled
-    // 0.48 - 0.75: Main core decoupled, second stage orbital cruise
-    // 0.75 - 0.92: Service module decoupled, lunar descent lander configuration
-    // 0.92 - 1.00: Lunar touchdown at Moon footer -> Rover deployed!
+    // Adapter (SLA) panels petal open, hinged at their aft edge
+    const sla = ramp(p, FLIGHT.slaOpen);
+    const slaGone = 1 - ramp(p, [FLIGHT.slaOpen[0] + 0.03, FLIGHT.slaOpen[1] + 0.02]);
+    setPiece(P.slaL, -7 * easeOut(sla), 2 * u * sla, -55 * easeOut(sla), slaGone);
+    setPiece(P.slaR, 7 * easeOut(sla), 2 * u * sla, 55 * easeOut(sla), slaGone);
 
-    if (progress < 0.18) {
-      if (srbLeft) srbLeft.classList.remove('jettisoned-srb-left');
-      if (srbRight) srbRight.classList.remove('jettisoned-srb-right');
-      if (stageCore) stageCore.classList.remove('jettisoned-core');
-      if (stageService) stageService.classList.remove('jettisoned-service');
-      if (stageLander) { stageLander.style.display = 'block'; stageLander.style.opacity = '1'; }
-      if (stageRover) { stageRover.style.display = 'none'; stageRover.style.opacity = '0'; }
-      boosterFlames.forEach(f => { f.style.display = 'block'; });
-      if (coreFlame) coreFlame.style.display = 'block';
-    } else if (progress < 0.48) {
-      if (srbLeft) srbLeft.classList.add('jettisoned-srb-left');
-      if (srbRight) srbRight.classList.add('jettisoned-srb-right');
-      if (stageCore) stageCore.classList.remove('jettisoned-core');
-      if (stageService) stageService.classList.remove('jettisoned-service');
-      if (stageLander) { stageLander.style.display = 'block'; stageLander.style.opacity = '1'; }
-      if (stageRover) { stageRover.style.display = 'none'; stageRover.style.opacity = '0'; }
-      boosterFlames.forEach(f => { f.style.display = 'none'; });
-      if (coreFlame) coreFlame.style.display = 'block';
-    } else if (progress < 0.75) {
-      if (srbLeft) srbLeft.classList.add('jettisoned-srb-left');
-      if (srbRight) srbRight.classList.add('jettisoned-srb-right');
-      if (stageCore) stageCore.classList.add('jettisoned-core');
-      if (stageService) stageService.classList.remove('jettisoned-service');
-      if (stageLander) { stageLander.style.display = 'block'; stageLander.style.opacity = '1'; }
-      if (stageRover) { stageRover.style.display = 'none'; stageRover.style.opacity = '0'; }
-      boosterFlames.forEach(f => { f.style.display = 'none'; });
-      if (coreFlame) coreFlame.style.display = 'none';
-    } else if (progress < 0.92) {
-      if (srbLeft) srbLeft.classList.add('jettisoned-srb-left');
-      if (srbRight) srbRight.classList.add('jettisoned-srb-right');
-      if (stageCore) stageCore.classList.add('jettisoned-core');
-      if (stageService) stageService.classList.add('jettisoned-service');
-      if (stageLander) { stageLander.style.display = 'block'; stageLander.style.opacity = '1'; }
-      if (stageRover) { stageRover.style.display = 'none'; stageRover.style.opacity = '0'; }
-      boosterFlames.forEach(f => { f.style.display = 'none'; });
-      if (coreFlame) coreFlame.style.display = 'none';
+    // Command & service module peels away to stay in lunar orbit
+    const csm = ramp(p, FLIGHT.csmAway);
+    setPiece(P.csm, 12 * easeOut(csm), -10 * u * easeOut(csm), 70 * csm, 1 - csm);
+
+    // F-1 plume (stage 1 only; real photograph) and the near-invisible hydrogen glow of stages 2/3
+    if (P.plume) {
+      const f1 = p < FLIGHT.s1Sep[0] ? ramp(p, FLIGHT.ignition) : 0;
+      P.plume.style.opacity = f1.toFixed(3);
+      P.plume.style.visibility = f1 > 0.001 ? 'visible' : 'hidden';
+    }
+    if (P.glow) {
+      let at = null;
+      if (p >= FLIGHT.s2Burn[0] && p < FLIGHT.s2Burn[1]) at = STACK.s2[1];
+      else if (p >= FLIGHT.s3Burn[0] && p < FLIGHT.s3Burn[1]) at = STACK.s3[1];
+      P.glow.style.opacity = at === null ? '0' : '1';
+      if (at !== null) P.glow.style.top = `${(at / STACK.total * 100).toFixed(3)}%`;
+    }
+
+    // Lunar module: emerges from the adapter, grows to its landing size, descends onto the Moon
+    const reveal = easeOut(ramp(p, FLIGHT.lmReveal));
+    const desc = ramp(p, FLIGHT.descent);
+    const lmH = flight.lm.offsetHeight;
+    const slaCenterFromBottom = (1 - (STACK.sla[0] + STACK.sla[1]) / 2 / STACK.total) * vehH;  // screen space (stack is flipped)
+    const startTop = slaCenterFromBottom - lmH / 2;
+    const groundTop = flight.ground ? flight.ground.offsetTop : trackH;
+    const groundY = groundTop - y;                   // the ground line, in vehicle coordinates
+    const endTop = groundY - lmH;                    // feet on the lunar surface at p = 1
+    const lmTop = lerp(startTop, endTop, easeOut(desc));
+    flight.lm.style.transform = `translate3d(-50%, ${lmTop.toFixed(2)}px, 0) scale(${lerp(0.35, 1, reveal).toFixed(3)})`;
+    flight.lm.style.opacity = reveal.toFixed(3);
+    flight.lm.style.visibility = reveal > 0.001 ? 'visible' : 'hidden';
+    if (P.shadow) {
+      // The lander's shadow sharpens and closes in under it as it nears the ground
+      const near = desc * desc;
+      P.shadow.style.opacity = (0.85 * near).toFixed(3);
+      P.shadow.style.transform = `translateX(-50%) scale(${lerp(2.2, 1, near).toFixed(3)}, ${lerp(1.6, 1, near).toFixed(3)})`;
+    }
+    if (P['lm-glow']) {
+      const brake = p >= FLIGHT.braking[0] && p < FLIGHT.touchdown ? 0.6 + 0.4 * (1 - ramp(p, FLIGHT.braking)) : 0;
+      P['lm-glow'].style.opacity = brake.toFixed(3);
+    }
+
+    // Touchdown → rover drives out onto the surface (time-based: no scroll left to scrub)
+    const landed = p >= FLIGHT.touchdown;
+    if (landed !== flight.landed) {
+      flight.landed = landed;
+      flight.corridor.classList.toggle('is-landed', landed);
+    }
+  }
+
+  function flightFrame(now) {
+    flight.raf = null;
+    const t = flight.target;
+    const dt = flight.lastFrame ? Math.min(0.1, (now - flight.lastFrame) / 1000) : 1 / 60;
+    flight.lastFrame = now;
+    if (prefersReducedMotion || flight.dragging) {
+      flight.shown = t;
     } else {
-      // Touchdown at Moon footer: Deploy Lunar Rover!
-      if (srbLeft) srbLeft.classList.add('jettisoned-srb-left');
-      if (srbRight) srbRight.classList.add('jettisoned-srb-right');
-      if (stageCore) stageCore.classList.add('jettisoned-core');
-      if (stageService) stageService.classList.add('jettisoned-service');
-      if (stageLander) {
-        stageLander.style.transition = 'opacity 0.4s ease';
-        stageLander.style.opacity = '0';
-        setTimeout(() => { if (stageLander) stageLander.style.display = 'none'; }, 400);
-      }
-      if (stageRover) {
-        stageRover.style.display = 'block';
-        stageRover.style.opacity = '1';
-        stageRover.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-      }
-      boosterFlames.forEach(f => { f.style.display = 'none'; });
-      if (coreFlame) coreFlame.style.display = 'none';
+      // Eased follow, like a smooth-scroll thumb; time-based so it settles at any frame rate
+      flight.shown += (t - flight.shown) * (1 - Math.exp(-dt * 11));
+      if (Math.abs(t - flight.shown) < 0.0004) flight.shown = t;
     }
+    renderFlight(flight.shown);
+    if (flight.shown !== t) flight.raf = requestAnimationFrame(flightFrame);
+    else flight.lastFrame = 0;
+  }
+
+  function requestFlightFrame(force) {
+    if (!flight.corridor) return;
+    flight.target = scrollProgress();
+    if (force && flight.shown === flight.target) renderFlight(flight.shown);
+    if (!flight.raf) flight.raf = requestAnimationFrame(flightFrame);
   }
 
   /**
-   * 6. CANVAS STARFIELD WITH MORGAN-KEENAN SPECTRAL CLASSES
+   * 6. STAR FIELD
+   * Rendered once into an offscreen tile from a fixed seed (the same sky on every
+   * page), then only shifted as the page scrolls: real stars never move relative
+   * to each other on camera, and they do not twinkle outside an atmosphere.
    */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function pickTint(rnd) {
+    let u = rnd();
+    for (const t of STAR_TINTS) { if ((u -= t[3]) <= 0) return t; }
+    return STAR_TINTS[0];
+  }
+
   function resizeCanvas() {
     width = window.innerWidth;
     height = window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-
     if (canvas) {
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
     }
+    buildSky();
+    drawSky();
+  }
 
-    if (ctx) {
-      ctx.scale(dpr, dpr);
+  function buildSky() {
+    const W = Math.round(width * dpr), H = Math.round(height * dpr);
+    skyTile = document.createElement('canvas');
+    skyTile.width = W;
+    skyTile.height = H;
+    const g = skyTile.getContext('2d');
+    g.scale(dpr, dpr);
+    const rnd = mulberry32(SKY.seed);
+
+    // Milky Way: a very faint diagonal glow
+    const bx0 = -0.1 * width, by0 = 0.95 * height, bx1 = 1.1 * width, by1 = 0.1 * height;
+    const bandLen = Math.hypot(bx1 - bx0, by1 - by0);
+    const nx = -(by1 - by0) / bandLen, ny = (bx1 - bx0) / bandLen;   // band normal
+    const bandW = Math.max(120, Math.min(width, height) * 0.22);
+    for (const dy of [-height, 0, height]) {   // copies above and below so the tile wraps without a seam
+      g.save();
+      g.translate((bx0 + bx1) / 2, (by0 + by1) / 2 + dy);
+      g.rotate(Math.atan2(by1 - by0, bx1 - bx0));
+      const glow = g.createLinearGradient(0, -bandW * 1.6, 0, bandW * 1.6);
+      glow.addColorStop(0, 'rgba(210, 205, 235, 0)');
+      glow.addColorStop(0.5, 'rgba(210, 205, 235, 0.035)');
+      glow.addColorStop(1, 'rgba(210, 205, 235, 0)');
+      g.fillStyle = glow;
+      g.fillRect(-bandLen, -bandW * 1.6, bandLen * 2, bandW * 3.2);
+      g.restore();
     }
 
-    generateStars();
-  }
-
-  function generateStars() {
-    stars = [];
-    const targetCount = Math.min(
-      CONFIG.maxStars,
-      Math.max(CONFIG.minStars, Math.floor((width * height) / CONFIG.starDensityDivisor))
-    );
-
-    for (let i = 0; i < targetCount; i++) {
-      const colorDef = HR_STAR_COLORS[Math.floor(Math.random() * HR_STAR_COLORS.length)];
-      const radiusBase = Math.random() < 0.92 ? (Math.random() * 0.9 + 0.4) : (Math.random() * 1.3 + 1.2);
-      const isBlinking = Math.random() < CONFIG.blinkingRatio;
-
-      stars.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        baseX: 0,
-        baseY: 0,
-        r: radiusBase,
-        baseAlpha: Math.random() * 0.5 + 0.35,
-        alpha: 0.6,
-        color: colorDef,
-        hasSpikes: radiusBase > 1.8 && Math.random() < 0.4,
-        isBlinking: isBlinking,
-        blinkSpeed: Math.random() * 0.002 + 0.0008,
-        blinkPhase: Math.random() * Math.PI * 2,
-        parallaxFactor: (radiusBase / 2.5) * 0.035
-      });
-    }
-
-    stars.forEach(s => {
-      s.baseX = s.x;
-      s.baseY = s.y;
-    });
-  }
-
-  function spawnMeteor() {
-    const startX = Math.random() * width * 0.8 + width * 0.1;
-    const startY = Math.random() * (height * 0.35);
-    const angle = (Math.PI / 4) + (Math.random() * 0.25 - 0.12);
-    const speed = Math.random() * 800 + 700;
-    const length = Math.random() * 120 + 80;
-
-    shootingStars.push({
-      x: startX,
-      y: startY,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      length: length,
-      alpha: 1.0,
-      decay: Math.random() * 0.02 + 0.015,
-      color: Math.random() < 0.6 ? '#ffffff' : '#fbbf24'
-    });
-
-    scheduleNextMeteor();
-  }
-
-  function scheduleNextMeteor() {
-    if (nextMeteorTimeout) clearTimeout(nextMeteorTimeout);
-    const interval = Math.random() * (CONFIG.meteorMaxInterval - CONFIG.meteorMinInterval) + CONFIG.meteorMinInterval;
-    nextMeteorTimeout = setTimeout(spawnMeteor, interval);
-  }
-
-  function render(now) {
-    const dt = Math.min((now - lastTime) / 1000, 0.1);
-    lastTime = now;
-
-    if (!ctx) return;
-    ctx.clearRect(0, 0, width, height);
-
-    // Stars
-    for (let i = 0; i < stars.length; i++) {
-      const star = stars[i];
-
-      if (star.isBlinking) {
-        star.alpha = star.baseAlpha + Math.sin(now * star.blinkSpeed + star.blinkPhase) * 0.25;
-      } else {
-        star.alpha = star.baseAlpha;
+    const count = Math.min(SKY.maxStars, Math.round((width * height) / SKY.pxPerStar));
+    const bandCount = Math.round(count * SKY.bandShare);
+    const drawStar = (x, y, b, tint) => {
+      // b in (0, 1]: apparent brightness. Faint stars are tiny, dim points.
+      const r = 0.35 + 1.15 * Math.pow(b, 1.6);
+      const a = Math.min(1, 0.18 + 0.82 * b);
+      for (const dy of [0, -height, height]) {   // copies across the seam so the tile wraps cleanly
+        const yy = y + dy;
+        if (yy < -8 || yy > height + 8) continue;
+        if (b > 0.82) {
+          const halo = g.createRadialGradient(x, yy, 0, x, yy, r * 4.5);
+          halo.addColorStop(0, `rgba(${tint[0]}, ${tint[1]}, ${tint[2]}, ${(0.22 * b).toFixed(3)})`);
+          halo.addColorStop(1, `rgba(${tint[0]}, ${tint[1]}, ${tint[2]}, 0)`);
+          g.fillStyle = halo;
+          g.beginPath(); g.arc(x, yy, r * 4.5, 0, Math.PI * 2); g.fill();
+        }
+        g.fillStyle = `rgba(${tint[0]}, ${tint[1]}, ${tint[2]}, ${a.toFixed(3)})`;
+        g.beginPath(); g.arc(x, yy, r, 0, Math.PI * 2); g.fill();
       }
-
-      const drawY = (star.baseY - scrollY * star.parallaxFactor) % height;
-      const finalY = drawY < 0 ? drawY + height : drawY;
-
-      ctx.save();
-      ctx.globalAlpha = Math.max(0.05, Math.min(1, star.alpha));
-      ctx.fillStyle = `rgb(${star.color.r}, ${star.color.g}, ${star.color.b})`;
-
-      ctx.beginPath();
-      ctx.arc(star.x, finalY, star.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Subtle diffraction spike for prominent stars
-      if (star.hasSpikes && star.alpha > 0.5) {
-        ctx.strokeStyle = `rgba(${star.color.r}, ${star.color.g}, ${star.color.b}, ${star.alpha * 0.4})`;
-        ctx.lineWidth = 0.75;
-        const spikeLen = star.r * 4.5;
-        ctx.beginPath();
-        ctx.moveTo(star.x - spikeLen, finalY);
-        ctx.lineTo(star.x + spikeLen, finalY);
-        ctx.moveTo(star.x, finalY - spikeLen);
-        ctx.lineTo(star.x, finalY + spikeLen);
-        ctx.stroke();
-      }
-
-      ctx.restore();
+    };
+    // Field stars: brightness follows a steep power law, so most are faint
+    for (let i = 0; i < count; i++) {
+      drawStar(rnd() * width, rnd() * height, Math.pow(rnd(), 5.5), pickTint(rnd));
     }
-
-    // Meteors
-    for (let i = shootingStars.length - 1; i >= 0; i--) {
-      const m = shootingStars[i];
-      m.x += m.vx * dt;
-      m.y += m.vy * dt;
-      m.alpha -= m.decay;
-
-      if (m.alpha <= 0 || m.x > width + 100 || m.y > height + 100) {
-        shootingStars.splice(i, 1);
-        continue;
-      }
-
-      const tailX = m.x - (m.vx / 800) * m.length;
-      const tailY = m.y - (m.vy / 800) * m.length;
-
-      ctx.save();
-      const grad = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-      grad.addColorStop(1, m.color);
-
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.6;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(tailX, tailY);
-      ctx.lineTo(m.x, m.y);
-      ctx.stroke();
-      ctx.restore();
+    // Faint stars crowding the Milky Way
+    for (let i = 0; i < bandCount; i++) {
+      const t = rnd() - 0.5;
+      const off = (rnd() + rnd() + rnd() - 1.5) * bandW * 0.8;
+      const x = (bx0 + bx1) / 2 + t * (bx1 - bx0) + nx * off;
+      const y = (by0 + by1) / 2 + t * (by1 - by0) + ny * off;
+      if (x < 0 || x > width || y < 0 || y > height) continue;
+      drawStar(x, y, Math.pow(rnd(), 3) * 0.45, pickTint(rnd));
     }
+  }
 
-    animFrameId = requestAnimationFrame(render);
+  function drawSky() {
+    skyFrame = null;
+    if (!ctx || !skyTile) return;
+    const H = canvas.height;
+    const off = Math.round(((scrollY * SKY.drift * dpr) % H + H) % H);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, H);
+    // The camera travels down the page toward the Moon, so the sky slides up
+    ctx.drawImage(skyTile, 0, -off);
+    if (off) ctx.drawImage(skyTile, 0, H - off);
+  }
+
+  function requestSky() {
+    if (!skyFrame) skyFrame = requestAnimationFrame(drawSky);
   }
 
   function onScroll() {
     scrollY = window.scrollY || window.pageYOffset || 0;
-    if (!tickingScroll) {
-      window.requestAnimationFrame(() => {
-        updateRocketPosition();
-        tickingScroll = false;
-      });
-      tickingScroll = true;
-    }
+    requestSky();
+    updateEarth();
+    requestFlightFrame(); // rAF-batched inside
   }
 
   // Window Event Listeners
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => {
     resizeCanvas();
-    updateRocketPosition();
+    layoutEarth();
+    layoutFlight();
   });
 
   // Kickstart
   function boot() {
     initDOM();
     resizeCanvas();
-    scheduleNextMeteor();
-    animFrameId = requestAnimationFrame(render);
   }
 
   if (document.readyState === 'loading') {

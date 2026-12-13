@@ -1,0 +1,22 @@
+Flight scrollbar imagery — all public domain (works of NASA, not protected by copyright).
+Cut-outs, stage slices and resizing done for this site. NASA does not endorse this website.
+
+saturn-*.webp, plume-f1.webp
+  Apollo 11 Saturn V launch, 16 July 1969 — NASA (MSFC photo ID 6901000)
+  https://commons.wikimedia.org/wiki/File:Apollo_11_Launched_Via_Saturn_V_Rocket.jpg
+
+lunar-module.webp
+  Apollo 11 Lunar Module "Eagle" in landing configuration, photographed from CSM "Columbia" — NASA
+  https://commons.wikimedia.org/wiki/File:Apollo_11_Lunar_Module_Eagle_in_landing_configuration_in_lunar_orbit_from_the_Command_and_Service_Module_Columbia.jpg
+
+lunar-rover.webp
+  Apollo 17 Lunar Roving Vehicle with Eugene Cernan — NASA / Harrison H. Schmitt
+  https://commons.wikimedia.org/wiki/File:NASA_Apollo_17_Lunar_Roving_Vehicle.jpg
+
+../earth-limb-1600.webp, ../earth-limb-4000.webp (page-top Earth)
+  "View of Earth showing the Arctic, Europe, and Asia" — NASA Goddard / Norman Kuring,
+  Suomi NPP VIIRS composite (2012). Cut to one arc of the limb, atmosphere glow added.
+  https://commons.wikimedia.org/wiki/File:View_of_Earth_showing_the_Arctic,_Europe,_and_Asia.jpg
+
+Fonts: Michroma (fonts/, SIL Open Font License 1.1 — see fonts/OFL-Michroma.txt),
+Exo 2 and Source Serif 4 via Google Fonts (SIL OFL 1.1).

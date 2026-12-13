@@ -1,0 +1,124 @@
+/* =====================================================================
+   IBAC TYPOGRAPHY & COLOURS — space-age display + readable futuristic text
+   - Display & labels : Michroma — the 1960s "space-age" extended sans
+                        (Eurostile lineage, the look of 2001 / Apollo-era
+                        mission graphics). SIL OFL 1.1, self-hosted in /fonts.
+   - Text & interface : Exo 2 — geometric techno sans with a full weight
+                        range that stays readable at body sizes (Google Fonts).
+   - Long-form prose  : Source Serif 4 — kept for article reading comfort.
+   Linked on every page after the Google Fonts stylesheet.
+   ===================================================================== */
+
+/* Michroma is very wide; size-adjust brings it in line with the text face
+   everywhere it is used, without re-tuning every font-size on the site. */
+@font-face {
+  font-family: 'Michroma';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 82%;
+  src: url('fonts/michroma-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Michroma';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 82%;
+  src: url('fonts/michroma-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --font-display: 'Michroma', 'Exo 2', sans-serif;
+  --font-text: 'Exo 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-prose: 'Source Serif 4', Georgia, serif;
+}
+
+/* ---------------------------------------------------------------------
+   SITE COLOURS — white and pale lavender carry the site; yellow is kept
+   for a few things that should stand out: the IISERB mark, the club
+   motto and the flagship festival (Hunting the Heavens).
+   --------------------------------------------------------------------- */
+:root {
+  --lavender: #cfc6f7;
+  --lavender-deep: #a99ee6;
+  --lavender-rgb: 207, 198, 247;
+  --sun: #fcd34d;
+}
+
+.brand-title span {
+  color: var(--sun) !important;
+}
+
+.club-slogan,
+#ii {
+  color: var(--sun) !important;
+}
+
+::selection {
+  background: rgba(207, 198, 247, 0.35);
+  color: #fff;
+}
+
+html {
+  /* Michroma ships a single weight: never let the browser fake a bold */
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Display titles (every page and subpage) ---- */
+.hero-title,
+.section-title,
+.article-title,
+.section-intro-header h2,
+.subpages-header h2,
+.team-group-title,
+.more h2 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.015em;
+  line-height: 1.28 !important;
+}
+
+/* ---- Mission-patch labels: tracked caps in the display face ---- */
+.section-tag,
+.home-slide-tag,
+.highlights-title,
+.rail-title,
+.subpage-badge,
+.footer-heading {
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+}
+
+/* ---- Text: Exo 2 reads best with a touch more leading ---- */
+body {
+  font-family: var(--font-text);
+  font-optical-sizing: auto;
+}
+
+p {
+  line-height: 1.7;
+}
+
+/* ---- Michroma is reserved for titles, numerals and UPPERCASE labels ----
+   Mixed-case small text that inherited the old label face reads better in Exo 2. */
+.event-filter-btn,
+.view-switch-btn,
+.factsheet h4,
+.subpage-breadcrumb-bar,
+.timeline-date-badge {
+  font-family: var(--font-text) !important;
+}
+
+/* Inline mini-headings that use the display face become tracked labels */
+div[style*="Michroma"] {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 400 !important;
+}
